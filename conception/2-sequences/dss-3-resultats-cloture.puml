@@ -1,0 +1,30 @@
+@startuml dss-3-resultats-cloture
+' Diagramme de séquence système : UC8 à UC12 (scénario S4)
+mainframe interaction ConsulterResultatsCloturer (DSS, S4)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor ": Enquêteur" as E
+participant ": Application" as A
+
+E -> A : consulterResultats(questionnaire)
+A --> E : nombre de réponses reçues et liste des questions
+
+loop tant que l'enquêteur veut voir le détail d'une question
+  E -> A : voirDetail(question)
+  alt question à choix (UC11)
+    A --> E : nombre de sélections par proposition
+  else question ouverte (UC12)
+    A --> E : liste des réponses écrites
+  end
+end
+
+opt l'enquêteur veut arrêter l'enquête (UC8)
+  E -> A : cloturerQuestionnaire(questionnaire)
+  A --> E : demande de confirmation
+  E -> A : confirmer()
+  A --> E : questionnaire clôturé
+end
+@enduml

@@ -1,0 +1,56 @@
+@startuml sd-4-consulter-resultats
+' Séquence détaillée : UC9 à UC12, scénario S4
+mainframe interaction ConsulterResultats (S4)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor "durand: Enquêteur" as E
+participant ": VueResultats" as V
+participant ": ControleurResultats" as C
+participant ": DepotQuestionnaires" as D
+participant "res: ResultatsQuestionnaire" as R
+
+E -> V : demanderResultats(bu)
+activate V
+V -> C : afficherResultats(bu)
+activate C
+C -> D : soumissions = getSoumissions(bu)
+note right of D : [sLea, sTom]
+create R
+C -> R : new(bu, soumissions)
+activate R
+loop pour chaque question q de bu
+  alt q est une question à choix
+    create ": ResultatQuestionChoix" as RC
+    R -> RC : new(q)
+    loop pour chaque soumission s
+      R -> RC : compter(s.getReponse(q))
+      note right : ajoute 1 à chaque\nproposition cochée
+    end
+  else q est une question ouverte
+    create ": ResultatQuestionOuverte" as RO
+    R -> RO : new(q)
+    loop pour chaque soumission s
+      R -> RO : ajouter(s.getReponse(q))
+    end
+  end
+end
+deactivate R
+C -> R : nb = getNombreReponses()
+C -> V : maj(nb, res)
+note right : nb = 2
+deactivate C
+deactivate V
+
+opt l'enquêteur clique sur une question (ici Q2)
+  E -> V : choisirQuestion(q2)
+  V -> C : detailQuestion(q2)
+  activate C
+  C -> R : r2 = getResultat(q2)
+  C -> V : afficherDetail(r2)
+  note right : Oui 1, Non 1,\nSans avis 0
+  deactivate C
+end
+@enduml

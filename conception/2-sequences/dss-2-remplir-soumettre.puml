@@ -1,0 +1,35 @@
+@startuml dss-2-remplir-soumettre
+' Diagramme de séquence système : UC13 à UC17 (scénarios S2 et S3)
+mainframe interaction RemplirSoumettre (DSS, S2 et S3)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor ": Participant" as P
+participant ": Application" as A
+
+P -> A : consulterQuestionnairesOuverts()
+A --> P : liste des questionnaires ouverts
+P -> A : choisirQuestionnaire(questionnaire)
+A --> P : titre, description et première section
+
+loop tant que la soumission est refusée pour une réponse manquante
+  loop pour chaque réponse que le participant donne
+    P -> A : repondre(question, reponse)
+    opt changer de section (UC15)
+      P -> A : allerSection(suivante ou precedente)
+      A --> P : nouvelle section, réponses gardées
+    end
+  end
+  P -> A : soumettre()
+  note right of A : vérification des réponses (UC17)
+  alt une question obligatoire n'a pas de réponse (S3)
+    A --> P : refus, retour à la section de la question
+  else le questionnaire a été clôturé entre-temps
+    A --> P : refus « questionnaire clôturé »
+  else tout est correct (S2)
+    A --> P : confirmation « réponses enregistrées »
+  end
+end
+@enduml

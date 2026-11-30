@@ -1,0 +1,50 @@
+@startuml sd-1-ajouter-question
+' Séquence détaillée : UC4b, scénario S1
+' Mme Durand ajoute Q2 (choix unique) dans la sous-section « Horaires ».
+' Notation du cours : cadre « interaction », objets « nom: Classe »,
+' messages numérotés, valeur retournée écrite « x = message ».
+mainframe interaction AjouterQuestion (S1 : Q2 dans « Horaires »)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor "durand: Enquêteur" as E
+participant ": VueEditionQuestionnaire" as V
+participant ": ControleurEdition" as C
+participant "bu: Questionnaire" as Q
+participant "horaires: Section" as H
+
+E -> V : cliquerAjouterQuestion()
+activate V
+V -> C : ajouterQuestion(horaires, CHOIX_UNIQUE,\n"Êtes-vous satisfait des horaires ?", true,\n["Oui", "Non", "Sans avis"])
+activate C
+C -> Q : m = estModifiable()
+activate Q
+deactivate Q
+
+alt m et intitulé non vide et au moins 2 propositions
+  create "q2: QuestionChoixUnique" as Q2
+  C -> Q2 : new("Êtes-vous satisfait des horaires ?", true)
+  loop pour chaque libellé (Oui, Non, Sans avis)
+    C -> Q2 : ajouterProposition(libelle)
+    activate Q2
+    create ": Proposition" as P
+    Q2 -> P : new(libelle)
+    deactivate Q2
+  end
+  C -> H : ajouter(q2)
+  activate H
+  note right of H : q2 est placée à la fin\ndes éléments de la section
+  deactivate H
+  C -> Q : racine = getRacine()
+  C -> V : maj(racine)
+  activate V
+  V -> V : afficherArbre(racine)
+  deactivate V
+else sinon
+  C -> V : afficherErreur("question incomplète")
+end
+deactivate C
+deactivate V
+@enduml

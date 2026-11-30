@@ -1,0 +1,52 @@
+@startuml sd-2-ouvrir-questionnaire
+' Séquence détaillée : UC7, scénarios S1 (ouverture acceptée) et S5 (refusée)
+' On voit ici le parcours récursif du patron Composite.
+mainframe interaction OuvrirQuestionnaire (S1, S5)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor ": Enquêteur" as E
+participant ": VueEditionQuestionnaire" as V
+participant ": ControleurEdition" as C
+participant "q: Questionnaire" as Q
+participant "racine: Section" as R
+participant "e: ElementQuestionnaire" as EL
+participant ": DepotQuestionnaires" as D
+
+E -> V : cliquerOuvrir()
+activate V
+V -> C : ouvrirQuestionnaire(q)
+activate C
+C -> Q : n = compterQuestions()
+activate Q
+Q -> R : n = compterQuestions()
+activate R
+loop pour chaque élément e de la section
+  R -> EL : k = compterQuestions()
+  activate EL
+  note right of EL
+    une Question renvoie 1 ;
+    une Section rappelle compterQuestions()
+    sur ses propres éléments (Composite)
+  end note
+  deactivate EL
+  R -> R : n = n + k
+end
+deactivate R
+deactivate Q
+
+alt n > 0 (S1 : « Satisfaction BU » a 3 questions)
+  C -> Q : ouvrir()
+  activate Q
+  Q -> Q : etat = OUVERT
+  deactivate Q
+  C -> D : enregistrer(q)
+  C -> V : maj(q)
+else n = 0 (S5 : « Test » est vide)
+  C -> V : afficherErreur("le questionnaire est vide")
+end
+deactivate C
+deactivate V
+@enduml

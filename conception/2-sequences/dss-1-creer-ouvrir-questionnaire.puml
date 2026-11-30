@@ -1,0 +1,43 @@
+@startuml dss-1-creer-ouvrir-questionnaire
+' Diagramme de séquence système : UC1 à UC7 (scénarios S1 et S5)
+' L'application est vue comme une boîte noire.
+mainframe interaction CreerOuvrirQuestionnaire (DSS, S1 et S5)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor ": Enquêteur" as E
+participant ": Application" as A
+
+E -> A : creerQuestionnaire(titre, description)
+alt titre vide
+  A --> E : erreur « le titre est obligatoire »
+else titre rempli
+  A --> E : questionnaire vide, en construction
+end
+
+loop tant que l'enquêteur modifie la structure (UC2)
+  alt ajouter une section ou une sous-section (UC3)
+    E -> A : ajouterSection(sectionParente, titre)
+  else ajouter une question (UC4)
+    E -> A : ajouterQuestion(section, type, intitule, obligatoire, propositions)
+    note right
+      propositions : seulement pour
+      une question à choix (au moins 2)
+    end note
+  else changer l'ordre (UC5)
+    E -> A : monter(element) ou descendre(element)
+  else supprimer (UC6)
+    E -> A : supprimer(element)
+  end
+  A --> E : arbre du questionnaire mis à jour
+end
+
+E -> A : ouvrirQuestionnaire()
+alt au moins une question (S1)
+  A --> E : questionnaire ouvert aux réponses
+else aucune question (S5)
+  A --> E : refus « le questionnaire est vide »
+end
+@enduml

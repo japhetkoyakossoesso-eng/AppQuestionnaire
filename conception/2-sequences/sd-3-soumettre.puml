@@ -1,0 +1,67 @@
+@startuml sd-3-soumettre
+' Séquence détaillée : UC14, UC16, UC17, scénarios S2 et S3
+' Exemple de S3 : Tom a oublié Q2, qui est obligatoire.
+mainframe interaction SoumettreQuestionnaire (S2, S3)
+skinparam style strictuml
+skinparam monochrome true
+hide footbox
+autonumber "0 :"
+
+actor "tom: Participant" as P
+participant ": VueRemplissage" as V
+participant ": ControleurRemplissage" as C
+participant "s: Soumission" as S
+participant "bu: Questionnaire" as Q
+participant "q: Question" as QQ
+participant ": DepotQuestionnaires" as D
+
+== Choix du questionnaire ==
+P -> V : choisir(bu)
+V -> C : commencer(bu)
+activate C
+create S
+C -> S : new(bu)
+deactivate C
+
+== Saisie d'une réponse ==
+P -> V : cocher(q1, "Salles de travail")
+V -> C : repondre(q1, ["Salles de travail"])
+activate C
+create "r: ReponseChoix" as RC
+C -> RC : new(q1, ["Salles de travail"])
+C -> S : ajouterReponse(r)
+deactivate C
+note over P, S : même chose pour les autres réponses (ReponseTexte pour Q3) ;\nchanger de section ne touche pas à s, les réponses sont gardées
+
+== Soumission ==
+P -> V : cliquerSoumettre()
+activate V
+V -> C : soumettre()
+activate C
+C -> Q : ouvert = estOuvert()
+C -> S : valider()
+activate S
+S -> Q : questions = getQuestions()
+note right of Q : parcours du Composite :\n[q1, q2, q3]
+loop pour chaque question q de questions
+  S -> QQ : verifier(s.getReponse(q))
+  activate QQ
+  note right of QQ
+    obligatoire => une réponse ;
+    choix unique => une seule proposition
+  end note
+  break réponse invalide (S3 : q2 est obligatoire et vide)
+    QQ --> C : ReponseInvalideException(q2)
+    note left of QQ : l'exception remonte\nà s, puis au contrôleur
+    C -> V : afficherSection(section de q2)
+    C -> V : afficherErreur("Q2 est obligatoire")
+  end
+  deactivate QQ
+end
+deactivate S
+note over C, QQ : si on arrive ici, toutes les réponses sont correctes (S2)
+C -> D : enregistrerSoumission(bu, s)
+C -> V : afficherConfirmation()
+deactivate C
+deactivate V
+@enduml

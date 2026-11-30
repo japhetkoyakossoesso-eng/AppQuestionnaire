@@ -1,0 +1,46 @@
+@startuml diagramme-paquetages
+' Diagramme de paquetages : découpage MVC de l'application
+' Notation du cours : une flèche pointillée A ..> B est une dépendance,
+' « au moins un élément de A utilise les services d'un élément de B ».
+skinparam style strictuml
+skinparam monochrome true
+skinparam packageStyle folder
+title Paquetages de l'application (MVC)
+
+package "fr.ut2j.questionnaire" {
+  class Main
+  package vue {
+  }
+  package controleur {
+  }
+  package stockage {
+  }
+  package modele {
+    package questionnaire {
+    }
+    package reponse {
+    }
+    package resultat {
+    }
+    package utilisateur {
+    }
+  }
+}
+
+Main ..> vue
+Main ..> controleur
+Main ..> stockage
+
+vue ..> controleur : transmet les actions
+controleur ..> vue : demande la mise à jour
+controleur ..> modele
+controleur ..> stockage
+vue ..> modele : lit pour afficher
+stockage ..> questionnaire
+stockage ..> reponse
+
+reponse ..> questionnaire
+resultat ..> reponse
+resultat ..> questionnaire
+questionnaire ..> utilisateur
+@enduml
