@@ -1,164 +1,41 @@
-<?xml version="1.0" encoding="UTF-8"?><XMI xmlns:UML="href://org.omg/UML/1.3" xmi.version="1.1">
-    <XMI.header>
-        <XMI.metamodel xmi.name="UML" xmi.version="1.3"/>
-    </XMI.header>
-    <XMI.content>
-        <UML:Model name="PlantUML" xmi.id="model1">
-            <UML:Namespace.ownedElement>
-                <UML:Class name="Main" namespace="fr.ut2j.questionnaire" xmi.id="cl0003">
-                    <UML:Classifier.feature/>
-                </UML:Class>
-                <UML:Association namespace="model1" xmi.id="ass27">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass27" type="cl0003" xmi.id="end28">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass27" type="cl0004" xmi.id="end29">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass30">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass30" type="cl0003" xmi.id="end31">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass30" type="cl0005" xmi.id="end32">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass33">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass33" type="cl0003" xmi.id="end34">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass33" type="cl0006" xmi.id="end35">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association name="transmet les actions" namespace="model1" xmi.id="ass36">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass36" type="cl0004" xmi.id="end37">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass36" type="cl0005" xmi.id="end38">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association name="demande la mise à jour" namespace="model1" xmi.id="ass39">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass39" type="cl0005" xmi.id="end40">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass39" type="cl0004" xmi.id="end41">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass42">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass42" type="cl0005" xmi.id="end43">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass42" type="cl0007" xmi.id="end44">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass45">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass45" type="cl0005" xmi.id="end46">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass45" type="cl0006" xmi.id="end47">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association name="lit pour afficher" namespace="model1" xmi.id="ass48">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass48" type="cl0004" xmi.id="end49">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass48" type="cl0007" xmi.id="end50">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass51">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass51" type="cl0006" xmi.id="end52">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass51" type="cl0008" xmi.id="end53">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass54">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass54" type="cl0006" xmi.id="end55">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass54" type="cl0009" xmi.id="end56">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass57">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass57" type="cl0009" xmi.id="end58">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass57" type="cl0008" xmi.id="end59">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association name="verifier(r   Reponse)" namespace="model1" xmi.id="ass60">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass60" type="cl0008" xmi.id="end61">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass60" type="cl0009" xmi.id="end62">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass63">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass63" type="cl0010" xmi.id="end64">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass63" type="cl0009" xmi.id="end65">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass66">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass66" type="cl0010" xmi.id="end67">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass66" type="cl0008" xmi.id="end68">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-                <UML:Association namespace="model1" xmi.id="ass69">
-                    <UML:Association.connection>
-                        <UML:AssociationEnd association="ass69" type="cl0008" xmi.id="end70">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                        <UML:AssociationEnd association="ass69" type="cl0011" xmi.id="end71">
-                            <UML:AssociationEnd.participant/>
-                        </UML:AssociationEnd>
-                    </UML:Association.connection>
-                </UML:Association>
-            </UML:Namespace.ownedElement>
-        </UML:Model>
-    </XMI.content>
-</XMI>
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="PK_model" name="AppQuestionnaire - Paquetages">
+  <packagedElement xmi:type="uml:Package" xmi:id="PK_frut2jquestionnaire_1" name="fr.ut2j.questionnaire">
+    <packagedElement xmi:type="uml:Class" xmi:id="PK_Main_2" name="Main">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="PK_vue_3" name="vue">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="PK_controleur_4" name="controleur">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="PK_stockage_5" name="stockage">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="PK_modele_6" name="modele">
+      <packagedElement xmi:type="uml:Package" xmi:id="PK_questionnaire_7" name="questionnaire">
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="PK_reponse_8" name="reponse">
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="PK_resultat_9" name="resultat">
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="PK_utilisateur_10" name="utilisateur">
+      </packagedElement>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_11" name="" client="PK_Main_2" supplier="PK_vue_3"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_12" name="" client="PK_Main_2" supplier="PK_controleur_4"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_13" name="" client="PK_Main_2" supplier="PK_stockage_5"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_14" name="transmet les actions" client="PK_vue_3" supplier="PK_controleur_4"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_15" name="lit pour afficher" client="PK_vue_3" supplier="PK_modele_6"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_16" name="demande la mise à jour" client="PK_controleur_4" supplier="PK_vue_3"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_17" name="" client="PK_controleur_4" supplier="PK_modele_6"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_18" name="" client="PK_controleur_4" supplier="PK_stockage_5"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_19" name="" client="PK_stockage_5" supplier="PK_questionnaire_7"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_20" name="" client="PK_stockage_5" supplier="PK_reponse_8"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_21" name="verifier(r : Reponse)" client="PK_questionnaire_7" supplier="PK_reponse_8"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_22" name="" client="PK_questionnaire_7" supplier="PK_utilisateur_10"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_23" name="" client="PK_reponse_8" supplier="PK_questionnaire_7"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_24" name="" client="PK_resultat_9" supplier="PK_reponse_8"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="PK_dep_25" name="" client="PK_resultat_9" supplier="PK_questionnaire_7"/>
+</uml:Model>
+</xmi:XMI>

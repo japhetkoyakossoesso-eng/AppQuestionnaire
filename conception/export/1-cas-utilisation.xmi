@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="UC_model" name="AppQuestionnaire - Cas d'utilisation">
+<packagedElement xmi:type="uml:Component" xmi:id="UC_sys" name="AppQuestionnaire">
+  <ownedUseCase xmi:id="UC_UC1_3" name="UC1 Créer un questionnaire">
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC2_4" name="UC2 Modifier la structure d'un questionnaire">
+    <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="UC_ep_5" name="modification {après affichage de l'arbre du questionnaire}"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC3_6" name="UC3 Ajouter une section ou sous-section">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_26" extendedCase="UC_UC2_4" extensionLocation="UC_ep_5">
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC4_7" name="UC4 Ajouter une question">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_27" extendedCase="UC_UC2_4" extensionLocation="UC_ep_5">
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC4a_8" name="UC4a Ajouter une question à choix unique">
+    <generalization xmi:type="uml:Generalization" xmi:id="UC_gen_28" general="UC_UC4_7"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC4b_9" name="UC4b Ajouter une question à choix multiple">
+    <generalization xmi:type="uml:Generalization" xmi:id="UC_gen_29" general="UC_UC4_7"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC4c_10" name="UC4c Ajouter une question ouverte">
+    <generalization xmi:type="uml:Generalization" xmi:id="UC_gen_30" general="UC_UC4_7"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC5_11" name="UC5 Ordonner les éléments">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_31" extendedCase="UC_UC2_4" extensionLocation="UC_ep_5">
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC6_12" name="UC6 Supprimer un élément">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_32" extendedCase="UC_UC2_4" extensionLocation="UC_ep_5">
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC7_13" name="UC7 Ouvrir un questionnaire aux réponses">
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC8_14" name="UC8 Clôturer un questionnaire">
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC9_15" name="UC9 Consulter les résultats">
+    <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="UC_ep_16" name="détail_question {après affichage du nombre de réponses}"/>
+    <include xmi:type="uml:Include" xmi:id="UC_inc_33" addition="UC_UC10_17"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC10_17" name="UC10 Voir le nombre de réponses reçues">
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC11_18" name="UC11 Voir les sélections par proposition">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_34" extendedCase="UC_UC9_15" extensionLocation="UC_ep_16">
+      <condition xmi:type="uml:Constraint" xmi:id="UC_cond_35">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="UC_expr_36"><body>si une question à choix est sélectionnée</body></specification>
+      </condition>
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC12_19" name="UC12 Lire les réponses aux questions ouvertes">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_37" extendedCase="UC_UC9_15" extensionLocation="UC_ep_16">
+      <condition xmi:type="uml:Constraint" xmi:id="UC_cond_38">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="UC_expr_39"><body>si une question ouverte est sélectionnée</body></specification>
+      </condition>
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC13_20" name="UC13 Consulter les questionnaires ouverts">
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC14_21" name="UC14 Remplir un questionnaire">
+    <extensionPoint xmi:type="uml:ExtensionPoint" xmi:id="UC_ep_22" name="changement_section {pendant la saisie des réponses}"/>
+    <include xmi:type="uml:Include" xmi:id="UC_inc_40" addition="UC_UC13_20"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC15_23" name="UC15 Naviguer entre les sections">
+    <extend xmi:type="uml:Extend" xmi:id="UC_ext_41" extendedCase="UC_UC14_21" extensionLocation="UC_ep_22">
+      <condition xmi:type="uml:Constraint" xmi:id="UC_cond_42">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="UC_expr_43"><body>si le questionnaire a plusieurs sections</body></specification>
+      </condition>
+    </extend>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC16_24" name="UC16 Soumettre ses réponses">
+    <include xmi:type="uml:Include" xmi:id="UC_inc_44" addition="UC_UC17_25"/>
+  </ownedUseCase>
+  <ownedUseCase xmi:id="UC_UC17_25" name="UC17 Vérifier les réponses (contraintes)">
+  </ownedUseCase>
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="UC_E_1" name="Enquêteur"/>
+<packagedElement xmi:type="uml:Actor" xmi:id="UC_P_2" name="Participant"/>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_45" memberEnd="UC_end_46 UC_end_47">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_46" type="UC_E_1" association="UC_as_45"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_47" type="UC_UC1_3" association="UC_as_45"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_48" memberEnd="UC_end_49 UC_end_50">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_49" type="UC_E_1" association="UC_as_48"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_50" type="UC_UC2_4" association="UC_as_48"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_51" memberEnd="UC_end_52 UC_end_53">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_52" type="UC_E_1" association="UC_as_51"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_53" type="UC_UC7_13" association="UC_as_51"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_54" memberEnd="UC_end_55 UC_end_56">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_55" type="UC_E_1" association="UC_as_54"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_56" type="UC_UC8_14" association="UC_as_54"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_57" memberEnd="UC_end_58 UC_end_59">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_58" type="UC_E_1" association="UC_as_57"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_59" type="UC_UC9_15" association="UC_as_57"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_60" memberEnd="UC_end_61 UC_end_62">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_61" type="UC_P_2" association="UC_as_60"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_62" type="UC_UC13_20" association="UC_as_60"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_63" memberEnd="UC_end_64 UC_end_65">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_64" type="UC_P_2" association="UC_as_63"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_65" type="UC_UC14_21" association="UC_as_63"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="UC_as_66" memberEnd="UC_end_67 UC_end_68">
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_67" type="UC_P_2" association="UC_as_66"/>
+  <ownedEnd xmi:type="uml:Property" xmi:id="UC_end_68" type="UC_UC16_24" association="UC_as_66"/>
+</packagedElement>
+</uml:Model>
+</xmi:XMI>

@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="SQ_model" name="AppQuestionnaire - Diagrammes de séquences">
+  <packagedElement xmi:type="uml:Actor" xmi:id="SQ_Enquteur_3" name="Enquêteur"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="SQ_Participant_74" name="Participant"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Application_5" name="Application"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ControleurEdition_190" name="ControleurEdition"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ControleurRemplissag_323" name="ControleurRemplissage"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ControleurResultats_417" name="ControleurResultats"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_DepotQuestionnaires_265" name="DepotQuestionnaires"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ElementQuestionnaire_263" name="ElementQuestionnaire"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Proposition_198" name="Proposition"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Question_328" name="Question"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_QuestionChoixUnique_196" name="QuestionChoixUnique"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Questionnaire_192" name="Questionnaire"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ReponseChoix_331" name="ReponseChoix"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ResultatQuestionChoi_423" name="ResultatQuestionChoix"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ResultatQuestionOuve_425" name="ResultatQuestionOuverte"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_ResultatsQuestionnai_421" name="ResultatsQuestionnaire"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Section_194" name="Section"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_Soumission_325" name="Soumission"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_VueEditionQuestionna_188" name="VueEditionQuestionnaire"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_VueRemplissage_321" name="VueRemplissage"/>
+  <packagedElement xmi:type="uml:Class" xmi:id="SQ_VueResultats_415" name="VueResultats"/>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_CreerOuvrirQuestionn_7" name="CreerOuvrirQuestionnaire">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_4" name="" type="SQ_Enquteur_3"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_6" name="" type="SQ_Application_5"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_1" name=": Enquêteur" represents="SQ_p_4"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_2" name=": Application" represents="SQ_p_6"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_9" covered="SQ_ll_1" message="SQ_m_8"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_10" covered="SQ_ll_2" message="SQ_m_8"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_11" interactionOperator="alt" covered="SQ_ll_1 SQ_ll_2">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_12" covered="SQ_ll_1 SQ_ll_2">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_13">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_14"><body>titre vide</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_16" covered="SQ_ll_2" message="SQ_m_15"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_17" covered="SQ_ll_1" message="SQ_m_15"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_18" covered="SQ_ll_1 SQ_ll_2">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_19">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_20"><body>titre rempli</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_22" covered="SQ_ll_2" message="SQ_m_21"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_23" covered="SQ_ll_1" message="SQ_m_21"/>
+      </operand>
+    </fragment>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_24" interactionOperator="loop" covered="SQ_ll_1 SQ_ll_2">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_25" covered="SQ_ll_1 SQ_ll_2">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_26">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_27"><body>tant que l'enquêteur modifie la structure (UC2)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_28" interactionOperator="alt" covered="SQ_ll_1 SQ_ll_2">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_29" covered="SQ_ll_1 SQ_ll_2">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_30">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_31"><body>ajouter une section ou une sous-section (UC3)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_33" covered="SQ_ll_1" message="SQ_m_32"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_34" covered="SQ_ll_2" message="SQ_m_32"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_35" covered="SQ_ll_1 SQ_ll_2">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_36">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_37"><body>ajouter une question (UC4)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_39" covered="SQ_ll_1" message="SQ_m_38"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_40" covered="SQ_ll_2" message="SQ_m_38"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_41" covered="SQ_ll_1 SQ_ll_2">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_42">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_43"><body>changer l'ordre (UC5)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_45" covered="SQ_ll_1" message="SQ_m_44"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_46" covered="SQ_ll_2" message="SQ_m_44"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_47" covered="SQ_ll_1 SQ_ll_2">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_48">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_49"><body>supprimer (UC6)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_51" covered="SQ_ll_1" message="SQ_m_50"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_52" covered="SQ_ll_2" message="SQ_m_50"/>
+          </operand>
+        </fragment>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_54" covered="SQ_ll_2" message="SQ_m_53"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_55" covered="SQ_ll_1" message="SQ_m_53"/>
+      </operand>
+    </fragment>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_57" covered="SQ_ll_1" message="SQ_m_56"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_58" covered="SQ_ll_2" message="SQ_m_56"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_59" interactionOperator="alt" covered="SQ_ll_1 SQ_ll_2">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_60" covered="SQ_ll_1 SQ_ll_2">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_61">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_62"><body>au moins une question (S1)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_64" covered="SQ_ll_2" message="SQ_m_63"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_65" covered="SQ_ll_1" message="SQ_m_63"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_66" covered="SQ_ll_1 SQ_ll_2">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_67">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_68"><body>aucune question (S5)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_70" covered="SQ_ll_2" message="SQ_m_69"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_71" covered="SQ_ll_1" message="SQ_m_69"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_8" name="1 : creerQuestionnaire(titre, description)" messageSort="synchCall" sendEvent="SQ_s_9" receiveEvent="SQ_r_10"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_15" name="2 : erreur « le titre est obligatoire »" messageSort="reply" sendEvent="SQ_s_16" receiveEvent="SQ_r_17"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_21" name="3 : questionnaire vide, en construction" messageSort="reply" sendEvent="SQ_s_22" receiveEvent="SQ_r_23"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_32" name="4 : ajouterSection(sectionParente, titre)" messageSort="synchCall" sendEvent="SQ_s_33" receiveEvent="SQ_r_34"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_38" name="5 : ajouterQuestion(section, type, intitule, obligatoire, propositions)" messageSort="synchCall" sendEvent="SQ_s_39" receiveEvent="SQ_r_40"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_44" name="6 : monter(element) ou descendre(element)" messageSort="synchCall" sendEvent="SQ_s_45" receiveEvent="SQ_r_46"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_50" name="7 : supprimer(element)" messageSort="synchCall" sendEvent="SQ_s_51" receiveEvent="SQ_r_52"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_53" name="8 : arbre du questionnaire mis à jour" messageSort="reply" sendEvent="SQ_s_54" receiveEvent="SQ_r_55"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_56" name="9 : ouvrirQuestionnaire(questionnaire)" messageSort="synchCall" sendEvent="SQ_s_57" receiveEvent="SQ_r_58"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_63" name="10 : questionnaire ouvert aux réponses" messageSort="reply" sendEvent="SQ_s_64" receiveEvent="SQ_r_65"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_69" name="11 : refus « le questionnaire est vide »" messageSort="reply" sendEvent="SQ_s_70" receiveEvent="SQ_r_71"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_RemplirSoumettre_77" name="RemplirSoumettre">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_75" name="" type="SQ_Participant_74"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_76" name="" type="SQ_Application_5"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_72" name=": Participant" represents="SQ_p_75"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_73" name=": Application" represents="SQ_p_76"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_79" covered="SQ_ll_72" message="SQ_m_78"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_80" covered="SQ_ll_73" message="SQ_m_78"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_82" covered="SQ_ll_73" message="SQ_m_81"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_83" covered="SQ_ll_72" message="SQ_m_81"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_85" covered="SQ_ll_72" message="SQ_m_84"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_86" covered="SQ_ll_73" message="SQ_m_84"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_88" covered="SQ_ll_73" message="SQ_m_87"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_89" covered="SQ_ll_72" message="SQ_m_87"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_90" interactionOperator="loop" covered="SQ_ll_72 SQ_ll_73">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_91" covered="SQ_ll_72 SQ_ll_73">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_92">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_93"><body>tant que la soumission est refusée pour une réponse manquante</body></specification>
+        </guard>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_94" interactionOperator="loop" covered="SQ_ll_72 SQ_ll_73">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_95" covered="SQ_ll_72 SQ_ll_73">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_96">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_97"><body>pour chaque réponse que le participant donne</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_99" covered="SQ_ll_72" message="SQ_m_98"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_100" covered="SQ_ll_73" message="SQ_m_98"/>
+            <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_101" interactionOperator="opt" covered="SQ_ll_72 SQ_ll_73">
+              <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_102" covered="SQ_ll_72 SQ_ll_73">
+                <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_103">
+                  <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_104"><body>changer de section (UC15)</body></specification>
+                </guard>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_106" covered="SQ_ll_72" message="SQ_m_105"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_107" covered="SQ_ll_73" message="SQ_m_105"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_109" covered="SQ_ll_73" message="SQ_m_108"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_110" covered="SQ_ll_72" message="SQ_m_108"/>
+              </operand>
+            </fragment>
+          </operand>
+        </fragment>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_112" covered="SQ_ll_72" message="SQ_m_111"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_113" covered="SQ_ll_73" message="SQ_m_111"/>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_114" interactionOperator="alt" covered="SQ_ll_72 SQ_ll_73">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_115" covered="SQ_ll_72 SQ_ll_73">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_116">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_117"><body>une question obligatoire n'a pas de réponse (S3)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_119" covered="SQ_ll_73" message="SQ_m_118"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_120" covered="SQ_ll_72" message="SQ_m_118"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_121" covered="SQ_ll_72 SQ_ll_73">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_122">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_123"><body>le questionnaire a été clôturé entre-temps</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_125" covered="SQ_ll_73" message="SQ_m_124"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_126" covered="SQ_ll_72" message="SQ_m_124"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_127" covered="SQ_ll_72 SQ_ll_73">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_128">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_129"><body>tout est correct (S2)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_131" covered="SQ_ll_73" message="SQ_m_130"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_132" covered="SQ_ll_72" message="SQ_m_130"/>
+          </operand>
+        </fragment>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_78" name="1 : consulterQuestionnairesOuverts()" messageSort="synchCall" sendEvent="SQ_s_79" receiveEvent="SQ_r_80"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_81" name="2 : liste des questionnaires ouverts" messageSort="reply" sendEvent="SQ_s_82" receiveEvent="SQ_r_83"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_84" name="3 : choisirQuestionnaire(questionnaire)" messageSort="synchCall" sendEvent="SQ_s_85" receiveEvent="SQ_r_86"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_87" name="4 : titre, description et première section" messageSort="reply" sendEvent="SQ_s_88" receiveEvent="SQ_r_89"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_98" name="5 : repondre(question, reponse)" messageSort="synchCall" sendEvent="SQ_s_99" receiveEvent="SQ_r_100"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_105" name="6 : allerSection(suivante ou precedente)" messageSort="synchCall" sendEvent="SQ_s_106" receiveEvent="SQ_r_107"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_108" name="7 : nouvelle section, réponses gardées" messageSort="reply" sendEvent="SQ_s_109" receiveEvent="SQ_r_110"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_111" name="8 : soumettre()" messageSort="synchCall" sendEvent="SQ_s_112" receiveEvent="SQ_r_113"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_118" name="9 : refus, retour à la section de la question" messageSort="reply" sendEvent="SQ_s_119" receiveEvent="SQ_r_120"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_124" name="10 : refus « questionnaire clôturé »" messageSort="reply" sendEvent="SQ_s_125" receiveEvent="SQ_r_126"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_130" name="11 : confirmation « réponses enregistrées »" messageSort="reply" sendEvent="SQ_s_131" receiveEvent="SQ_r_132"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_ConsulterResultatsCl_137" name="ConsulterResultatsCloturer">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_135" name="" type="SQ_Enquteur_3"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_136" name="" type="SQ_Application_5"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_133" name=": Enquêteur" represents="SQ_p_135"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_134" name=": Application" represents="SQ_p_136"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_139" covered="SQ_ll_133" message="SQ_m_138"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_140" covered="SQ_ll_134" message="SQ_m_138"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_142" covered="SQ_ll_134" message="SQ_m_141"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_143" covered="SQ_ll_133" message="SQ_m_141"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_144" interactionOperator="loop" covered="SQ_ll_133 SQ_ll_134">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_145" covered="SQ_ll_133 SQ_ll_134">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_146">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_147"><body>tant que l'enquêteur veut voir le détail d'une question</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_149" covered="SQ_ll_133" message="SQ_m_148"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_150" covered="SQ_ll_134" message="SQ_m_148"/>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_151" interactionOperator="alt" covered="SQ_ll_133 SQ_ll_134">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_152" covered="SQ_ll_133 SQ_ll_134">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_153">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_154"><body>question à choix (UC11)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_156" covered="SQ_ll_134" message="SQ_m_155"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_157" covered="SQ_ll_133" message="SQ_m_155"/>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_158" covered="SQ_ll_133 SQ_ll_134">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_159">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_160"><body>question ouverte (UC12)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_162" covered="SQ_ll_134" message="SQ_m_161"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_163" covered="SQ_ll_133" message="SQ_m_161"/>
+          </operand>
+        </fragment>
+      </operand>
+    </fragment>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_164" interactionOperator="opt" covered="SQ_ll_133 SQ_ll_134">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_165" covered="SQ_ll_133 SQ_ll_134">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_166">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_167"><body>l'enquêteur veut arrêter l'enquête (UC8)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_169" covered="SQ_ll_133" message="SQ_m_168"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_170" covered="SQ_ll_134" message="SQ_m_168"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_172" covered="SQ_ll_134" message="SQ_m_171"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_173" covered="SQ_ll_133" message="SQ_m_171"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_175" covered="SQ_ll_133" message="SQ_m_174"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_176" covered="SQ_ll_134" message="SQ_m_174"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_178" covered="SQ_ll_134" message="SQ_m_177"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_179" covered="SQ_ll_133" message="SQ_m_177"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_138" name="1 : consulterResultats(questionnaire)" messageSort="synchCall" sendEvent="SQ_s_139" receiveEvent="SQ_r_140"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_141" name="2 : nombre de réponses reçues et liste des questions" messageSort="reply" sendEvent="SQ_s_142" receiveEvent="SQ_r_143"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_148" name="3 : voirDetail(question)" messageSort="synchCall" sendEvent="SQ_s_149" receiveEvent="SQ_r_150"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_155" name="4 : nombre de sélections par proposition" messageSort="reply" sendEvent="SQ_s_156" receiveEvent="SQ_r_157"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_161" name="5 : liste des réponses écrites" messageSort="reply" sendEvent="SQ_s_162" receiveEvent="SQ_r_163"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_168" name="6 : cloturerQuestionnaire(questionnaire)" messageSort="synchCall" sendEvent="SQ_s_169" receiveEvent="SQ_r_170"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_171" name="7 : demande de confirmation" messageSort="reply" sendEvent="SQ_s_172" receiveEvent="SQ_r_173"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_174" name="8 : confirmer()" messageSort="synchCall" sendEvent="SQ_s_175" receiveEvent="SQ_r_176"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_177" name="9 : questionnaire clôturé" messageSort="reply" sendEvent="SQ_s_178" receiveEvent="SQ_r_179"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_AjouterQuestion_200" name="AjouterQuestion">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_187" name="durand" type="SQ_Enquteur_3"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_189" name="" type="SQ_VueEditionQuestionna_188"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_191" name="" type="SQ_ControleurEdition_190"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_193" name="bu" type="SQ_Questionnaire_192"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_195" name="horaires" type="SQ_Section_194"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_197" name="q2" type="SQ_QuestionChoixUnique_196"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_199" name="" type="SQ_Proposition_198"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_180" name="durand: Enquêteur" represents="SQ_p_187"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_181" name=": VueEditionQuestionnaire" represents="SQ_p_189"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_182" name=": ControleurEdition" represents="SQ_p_191"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_183" name="bu: Questionnaire" represents="SQ_p_193"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_184" name="horaires: Section" represents="SQ_p_195"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_185" name="q2: QuestionChoixUnique" represents="SQ_p_197"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_186" name=": Proposition" represents="SQ_p_199"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_202" covered="SQ_ll_180" message="SQ_m_201"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_203" covered="SQ_ll_181" message="SQ_m_201"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_205" covered="SQ_ll_181" message="SQ_m_204"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_206" covered="SQ_ll_182" message="SQ_m_204"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_208" covered="SQ_ll_182" message="SQ_m_207"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_209" covered="SQ_ll_183" message="SQ_m_207"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_210" interactionOperator="alt" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_211" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_212">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_213"><body>m et intitulé non vide et au moins 2 propositions</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_215" covered="SQ_ll_182" message="SQ_m_214"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_216" covered="SQ_ll_185" message="SQ_m_214"/>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_217" interactionOperator="loop" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_218" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_219">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_220"><body>pour chaque libellé (Oui, Non, Sans avis)</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_222" covered="SQ_ll_182" message="SQ_m_221"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_223" covered="SQ_ll_185" message="SQ_m_221"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_225" covered="SQ_ll_185" message="SQ_m_224"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_226" covered="SQ_ll_186" message="SQ_m_224"/>
+          </operand>
+        </fragment>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_228" covered="SQ_ll_182" message="SQ_m_227"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_229" covered="SQ_ll_184" message="SQ_m_227"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_231" covered="SQ_ll_182" message="SQ_m_230"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_232" covered="SQ_ll_183" message="SQ_m_230"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_234" covered="SQ_ll_182" message="SQ_m_233"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_235" covered="SQ_ll_181" message="SQ_m_233"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_237" covered="SQ_ll_181" message="SQ_m_236"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_238" covered="SQ_ll_181" message="SQ_m_236"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_239" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_240">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_241"><body>le questionnaire n'est plus en construction (non m)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_243" covered="SQ_ll_182" message="SQ_m_242"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_244" covered="SQ_ll_181" message="SQ_m_242"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_245" covered="SQ_ll_180 SQ_ll_181 SQ_ll_182 SQ_ll_183 SQ_ll_184 SQ_ll_185 SQ_ll_186">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_246">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_247"><body>intitulé vide ou moins de 2 propositions</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_249" covered="SQ_ll_182" message="SQ_m_248"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_250" covered="SQ_ll_181" message="SQ_m_248"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_201" name="1 : cliquerAjouterQuestion()" messageSort="synchCall" sendEvent="SQ_s_202" receiveEvent="SQ_r_203"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_204" name='2 : ajouterQuestion(horaires, CHOIX_UNIQUE, "Êtes-vous satisfait des horaires ?", true, ["Oui", "Non", "Sans avis"])' messageSort="synchCall" sendEvent="SQ_s_205" receiveEvent="SQ_r_206"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_207" name="3 : m = estModifiable()" messageSort="synchCall" sendEvent="SQ_s_208" receiveEvent="SQ_r_209"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_214" name='4 : new("Êtes-vous satisfait des horaires ?", true)' messageSort="createMessage" sendEvent="SQ_s_215" receiveEvent="SQ_r_216"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_221" name="5 : ajouterProposition(libelle)" messageSort="synchCall" sendEvent="SQ_s_222" receiveEvent="SQ_r_223"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_224" name="6 : new(libelle)" messageSort="createMessage" sendEvent="SQ_s_225" receiveEvent="SQ_r_226"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_227" name="7 : ajouter(q2)" messageSort="synchCall" sendEvent="SQ_s_228" receiveEvent="SQ_r_229"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_230" name="8 : racine = getRacine()" messageSort="synchCall" sendEvent="SQ_s_231" receiveEvent="SQ_r_232"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_233" name="9 : maj(racine)" messageSort="synchCall" sendEvent="SQ_s_234" receiveEvent="SQ_r_235"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_236" name="10 : afficherArbre(racine)" messageSort="synchCall" sendEvent="SQ_s_237" receiveEvent="SQ_r_238"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_242" name="11 : afficherErreur(&quot;le questionnaire n'est plus modifiable&quot;)" messageSort="synchCall" sendEvent="SQ_s_243" receiveEvent="SQ_r_244"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_248" name='12 : afficherErreur("question incomplète")' messageSort="synchCall" sendEvent="SQ_s_249" receiveEvent="SQ_r_250"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_OuvrirQuestionnaire_267" name="OuvrirQuestionnaire">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_258" name="" type="SQ_Enquteur_3"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_259" name="" type="SQ_VueEditionQuestionna_188"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_260" name="" type="SQ_ControleurEdition_190"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_261" name="q" type="SQ_Questionnaire_192"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_262" name="racine" type="SQ_Section_194"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_264" name="e" type="SQ_ElementQuestionnaire_263"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_266" name="" type="SQ_DepotQuestionnaires_265"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_251" name=": Enquêteur" represents="SQ_p_258"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_252" name=": VueEditionQuestionnaire" represents="SQ_p_259"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_253" name=": ControleurEdition" represents="SQ_p_260"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_254" name="q: Questionnaire" represents="SQ_p_261"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_255" name="racine: Section" represents="SQ_p_262"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_256" name="e: ElementQuestionnaire" represents="SQ_p_264"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_257" name=": DepotQuestionnaires" represents="SQ_p_266"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_269" covered="SQ_ll_251" message="SQ_m_268"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_270" covered="SQ_ll_252" message="SQ_m_268"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_272" covered="SQ_ll_252" message="SQ_m_271"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_273" covered="SQ_ll_253" message="SQ_m_271"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_275" covered="SQ_ll_253" message="SQ_m_274"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_276" covered="SQ_ll_254" message="SQ_m_274"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_278" covered="SQ_ll_254" message="SQ_m_277"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_279" covered="SQ_ll_255" message="SQ_m_277"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_280" interactionOperator="loop" covered="SQ_ll_251 SQ_ll_252 SQ_ll_253 SQ_ll_254 SQ_ll_255 SQ_ll_256 SQ_ll_257">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_281" covered="SQ_ll_251 SQ_ll_252 SQ_ll_253 SQ_ll_254 SQ_ll_255 SQ_ll_256 SQ_ll_257">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_282">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_283"><body>pour chaque élément e de la section</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_285" covered="SQ_ll_255" message="SQ_m_284"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_286" covered="SQ_ll_256" message="SQ_m_284"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_288" covered="SQ_ll_255" message="SQ_m_287"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_289" covered="SQ_ll_255" message="SQ_m_287"/>
+      </operand>
+    </fragment>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_290" interactionOperator="alt" covered="SQ_ll_251 SQ_ll_252 SQ_ll_253 SQ_ll_254 SQ_ll_255 SQ_ll_256 SQ_ll_257">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_291" covered="SQ_ll_251 SQ_ll_252 SQ_ll_253 SQ_ll_254 SQ_ll_255 SQ_ll_256 SQ_ll_257">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_292">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_293"><body>n &gt; 0 (S1 : « Satisfaction BU » a 3 questions)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_295" covered="SQ_ll_253" message="SQ_m_294"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_296" covered="SQ_ll_254" message="SQ_m_294"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_298" covered="SQ_ll_254" message="SQ_m_297"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_299" covered="SQ_ll_254" message="SQ_m_297"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_301" covered="SQ_ll_253" message="SQ_m_300"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_302" covered="SQ_ll_257" message="SQ_m_300"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_304" covered="SQ_ll_253" message="SQ_m_303"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_305" covered="SQ_ll_252" message="SQ_m_303"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_306" covered="SQ_ll_251 SQ_ll_252 SQ_ll_253 SQ_ll_254 SQ_ll_255 SQ_ll_256 SQ_ll_257">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_307">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_308"><body>n = 0 (S5 : « Test » est vide)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_310" covered="SQ_ll_253" message="SQ_m_309"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_311" covered="SQ_ll_252" message="SQ_m_309"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_268" name="1 : cliquerOuvrir()" messageSort="synchCall" sendEvent="SQ_s_269" receiveEvent="SQ_r_270"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_271" name="2 : ouvrirQuestionnaire(q)" messageSort="synchCall" sendEvent="SQ_s_272" receiveEvent="SQ_r_273"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_274" name="3 : n = compterQuestions()" messageSort="synchCall" sendEvent="SQ_s_275" receiveEvent="SQ_r_276"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_277" name="4 : n = compterQuestions()" messageSort="synchCall" sendEvent="SQ_s_278" receiveEvent="SQ_r_279"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_284" name="5 : k = compterQuestions()" messageSort="synchCall" sendEvent="SQ_s_285" receiveEvent="SQ_r_286"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_287" name="6 : n = n + k" messageSort="synchCall" sendEvent="SQ_s_288" receiveEvent="SQ_r_289"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_294" name="7 : ouvrir()" messageSort="synchCall" sendEvent="SQ_s_295" receiveEvent="SQ_r_296"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_297" name="8 : etat = OUVERT" messageSort="synchCall" sendEvent="SQ_s_298" receiveEvent="SQ_r_299"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_300" name="9 : enregistrer(q)" messageSort="synchCall" sendEvent="SQ_s_301" receiveEvent="SQ_r_302"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_303" name="10 : maj(q)" messageSort="synchCall" sendEvent="SQ_s_304" receiveEvent="SQ_r_305"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_309" name='11 : afficherErreur("le questionnaire est vide")' messageSort="synchCall" sendEvent="SQ_s_310" receiveEvent="SQ_r_311"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_SoumettreQuestionnai_333" name="SoumettreQuestionnaire">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_320" name="tom" type="SQ_Participant_74"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_322" name="" type="SQ_VueRemplissage_321"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_324" name="" type="SQ_ControleurRemplissag_323"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_326" name="s" type="SQ_Soumission_325"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_327" name="bu" type="SQ_Questionnaire_192"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_329" name="q" type="SQ_Question_328"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_330" name="" type="SQ_DepotQuestionnaires_265"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_332" name="r" type="SQ_ReponseChoix_331"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_312" name="tom: Participant" represents="SQ_p_320"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_313" name=": VueRemplissage" represents="SQ_p_322"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_314" name=": ControleurRemplissage" represents="SQ_p_324"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_315" name="s: Soumission" represents="SQ_p_326"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_316" name="bu: Questionnaire" represents="SQ_p_327"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_317" name="q: Question" represents="SQ_p_329"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_318" name=": DepotQuestionnaires" represents="SQ_p_330"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_319" name="r: ReponseChoix" represents="SQ_p_332"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_335" covered="SQ_ll_312" message="SQ_m_334"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_336" covered="SQ_ll_313" message="SQ_m_334"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_338" covered="SQ_ll_313" message="SQ_m_337"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_339" covered="SQ_ll_314" message="SQ_m_337"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_341" covered="SQ_ll_314" message="SQ_m_340"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_342" covered="SQ_ll_315" message="SQ_m_340"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_344" covered="SQ_ll_312" message="SQ_m_343"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_345" covered="SQ_ll_313" message="SQ_m_343"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_347" covered="SQ_ll_313" message="SQ_m_346"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_348" covered="SQ_ll_314" message="SQ_m_346"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_350" covered="SQ_ll_314" message="SQ_m_349"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_351" covered="SQ_ll_319" message="SQ_m_349"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_353" covered="SQ_ll_314" message="SQ_m_352"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_354" covered="SQ_ll_315" message="SQ_m_352"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_356" covered="SQ_ll_312" message="SQ_m_355"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_357" covered="SQ_ll_313" message="SQ_m_355"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_359" covered="SQ_ll_313" message="SQ_m_358"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_360" covered="SQ_ll_314" message="SQ_m_358"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_362" covered="SQ_ll_314" message="SQ_m_361"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_363" covered="SQ_ll_316" message="SQ_m_361"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_364" interactionOperator="alt" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_365" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_366">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_367"><body>non ouvert (le questionnaire a été clôturé entre-temps)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_369" covered="SQ_ll_314" message="SQ_m_368"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_370" covered="SQ_ll_313" message="SQ_m_368"/>
+      </operand>
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_371" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_372">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_373"><body>ouvert</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_375" covered="SQ_ll_314" message="SQ_m_374"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_376" covered="SQ_ll_315" message="SQ_m_374"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_378" covered="SQ_ll_315" message="SQ_m_377"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_379" covered="SQ_ll_316" message="SQ_m_377"/>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_380" interactionOperator="loop" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_381" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_382">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_383"><body>pour chaque question q de questions</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_385" covered="SQ_ll_315" message="SQ_m_384"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_386" covered="SQ_ll_317" message="SQ_m_384"/>
+            <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_387" interactionOperator="break" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+              <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_388" covered="SQ_ll_312 SQ_ll_313 SQ_ll_314 SQ_ll_315 SQ_ll_316 SQ_ll_317 SQ_ll_318 SQ_ll_319">
+                <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_389">
+                  <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_390"><body>réponse invalide (S3 : q2 est obligatoire et vide)</body></specification>
+                </guard>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_392" covered="SQ_ll_317" message="SQ_m_391"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_393" covered="SQ_ll_314" message="SQ_m_391"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_395" covered="SQ_ll_314" message="SQ_m_394"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_396" covered="SQ_ll_313" message="SQ_m_394"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_398" covered="SQ_ll_314" message="SQ_m_397"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_399" covered="SQ_ll_313" message="SQ_m_397"/>
+              </operand>
+            </fragment>
+          </operand>
+        </fragment>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_401" covered="SQ_ll_314" message="SQ_m_400"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_402" covered="SQ_ll_318" message="SQ_m_400"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_404" covered="SQ_ll_314" message="SQ_m_403"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_405" covered="SQ_ll_313" message="SQ_m_403"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_334" name="1 : choisir(bu)" messageSort="synchCall" sendEvent="SQ_s_335" receiveEvent="SQ_r_336"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_337" name="2 : choisirQuestionnaire(bu)" messageSort="synchCall" sendEvent="SQ_s_338" receiveEvent="SQ_r_339"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_340" name="3 : new(bu)" messageSort="createMessage" sendEvent="SQ_s_341" receiveEvent="SQ_r_342"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_343" name='4 : cocher(q1, "Salles de travail")' messageSort="synchCall" sendEvent="SQ_s_344" receiveEvent="SQ_r_345"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_346" name='5 : repondre(q1, ["Salles de travail"])' messageSort="synchCall" sendEvent="SQ_s_347" receiveEvent="SQ_r_348"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_349" name='6 : new(q1, ["Salles de travail"])' messageSort="createMessage" sendEvent="SQ_s_350" receiveEvent="SQ_r_351"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_352" name="7 : ajouterReponse(r)" messageSort="synchCall" sendEvent="SQ_s_353" receiveEvent="SQ_r_354"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_355" name="8 : cliquerSoumettre()" messageSort="synchCall" sendEvent="SQ_s_356" receiveEvent="SQ_r_357"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_358" name="9 : soumettre()" messageSort="synchCall" sendEvent="SQ_s_359" receiveEvent="SQ_r_360"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_361" name="10 : ouvert = estOuvert()" messageSort="synchCall" sendEvent="SQ_s_362" receiveEvent="SQ_r_363"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_368" name='11 : afficherErreur("le questionnaire est clôturé")' messageSort="synchCall" sendEvent="SQ_s_369" receiveEvent="SQ_r_370"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_374" name="12 : valider()" messageSort="synchCall" sendEvent="SQ_s_375" receiveEvent="SQ_r_376"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_377" name="13 : questions = getQuestions()" messageSort="synchCall" sendEvent="SQ_s_378" receiveEvent="SQ_r_379"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_384" name="14 : verifier(s.getReponse(q))" messageSort="synchCall" sendEvent="SQ_s_385" receiveEvent="SQ_r_386"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_391" name="15 : ReponseInvalideException(q2)" messageSort="reply" sendEvent="SQ_s_392" receiveEvent="SQ_r_393"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_394" name="16 : afficherSection(section de q2)" messageSort="synchCall" sendEvent="SQ_s_395" receiveEvent="SQ_r_396"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_397" name='17 : afficherErreur("Q2 est obligatoire")' messageSort="synchCall" sendEvent="SQ_s_398" receiveEvent="SQ_r_399"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_400" name="18 : enregistrerSoumission(bu, s)" messageSort="synchCall" sendEvent="SQ_s_401" receiveEvent="SQ_r_402"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_403" name="19 : afficherConfirmation()" messageSort="synchCall" sendEvent="SQ_s_404" receiveEvent="SQ_r_405"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="SQ_ConsulterResultats_427" name="ConsulterResultats">
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_414" name="durand" type="SQ_Enquteur_3"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_416" name="" type="SQ_VueResultats_415"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_418" name="" type="SQ_ControleurResultats_417"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_419" name="" type="SQ_DepotQuestionnaires_265"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_420" name="bu" type="SQ_Questionnaire_192"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_422" name="res" type="SQ_ResultatsQuestionnai_421"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_424" name="" type="SQ_ResultatQuestionChoi_423"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="SQ_p_426" name="" type="SQ_ResultatQuestionOuve_425"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_406" name="durand: Enquêteur" represents="SQ_p_414"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_407" name=": VueResultats" represents="SQ_p_416"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_408" name=": ControleurResultats" represents="SQ_p_418"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_409" name=": DepotQuestionnaires" represents="SQ_p_419"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_410" name="bu: Questionnaire" represents="SQ_p_420"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_411" name="res: ResultatsQuestionnaire" represents="SQ_p_422"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_412" name=": ResultatQuestionChoix" represents="SQ_p_424"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="SQ_ll_413" name=": ResultatQuestionOuverte" represents="SQ_p_426"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_429" covered="SQ_ll_406" message="SQ_m_428"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_430" covered="SQ_ll_407" message="SQ_m_428"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_432" covered="SQ_ll_407" message="SQ_m_431"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_433" covered="SQ_ll_408" message="SQ_m_431"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_435" covered="SQ_ll_408" message="SQ_m_434"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_436" covered="SQ_ll_409" message="SQ_m_434"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_438" covered="SQ_ll_408" message="SQ_m_437"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_439" covered="SQ_ll_411" message="SQ_m_437"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_441" covered="SQ_ll_411" message="SQ_m_440"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_442" covered="SQ_ll_410" message="SQ_m_440"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_443" interactionOperator="loop" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_444" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_445">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_446"><body>pour chaque question q de questions</body></specification>
+        </guard>
+        <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_447" interactionOperator="alt" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_448" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_449">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_450"><body>q est une question à choix</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_452" covered="SQ_ll_411" message="SQ_m_451"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_453" covered="SQ_ll_412" message="SQ_m_451"/>
+            <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_454" interactionOperator="loop" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+              <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_455" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+                <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_456">
+                  <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_457"><body>pour chaque soumission s</body></specification>
+                </guard>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_459" covered="SQ_ll_411" message="SQ_m_458"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_460" covered="SQ_ll_412" message="SQ_m_458"/>
+              </operand>
+            </fragment>
+          </operand>
+          <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_461" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+            <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_462">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_463"><body>q est une question ouverte</body></specification>
+            </guard>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_465" covered="SQ_ll_411" message="SQ_m_464"/>
+            <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_466" covered="SQ_ll_413" message="SQ_m_464"/>
+            <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_467" interactionOperator="loop" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+              <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_468" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+                <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_469">
+                  <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_470"><body>pour chaque soumission s</body></specification>
+                </guard>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_472" covered="SQ_ll_411" message="SQ_m_471"/>
+                <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_473" covered="SQ_ll_413" message="SQ_m_471"/>
+              </operand>
+            </fragment>
+          </operand>
+        </fragment>
+      </operand>
+    </fragment>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_475" covered="SQ_ll_408" message="SQ_m_474"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_476" covered="SQ_ll_411" message="SQ_m_474"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_478" covered="SQ_ll_408" message="SQ_m_477"/>
+    <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_479" covered="SQ_ll_407" message="SQ_m_477"/>
+    <fragment xmi:type="uml:CombinedFragment" xmi:id="SQ_cf_480" interactionOperator="opt" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+      <operand xmi:type="uml:InteractionOperand" xmi:id="SQ_op_481" covered="SQ_ll_406 SQ_ll_407 SQ_ll_408 SQ_ll_409 SQ_ll_410 SQ_ll_411 SQ_ll_412 SQ_ll_413">
+        <guard xmi:type="uml:InteractionConstraint" xmi:id="SQ_g_482">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="SQ_e_483"><body>l'enquêteur clique sur une question (ici Q2)</body></specification>
+        </guard>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_485" covered="SQ_ll_406" message="SQ_m_484"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_486" covered="SQ_ll_407" message="SQ_m_484"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_488" covered="SQ_ll_407" message="SQ_m_487"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_489" covered="SQ_ll_408" message="SQ_m_487"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_491" covered="SQ_ll_408" message="SQ_m_490"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_492" covered="SQ_ll_411" message="SQ_m_490"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_s_494" covered="SQ_ll_408" message="SQ_m_493"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="SQ_r_495" covered="SQ_ll_407" message="SQ_m_493"/>
+      </operand>
+    </fragment>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_428" name="1 : demanderResultats(bu)" messageSort="synchCall" sendEvent="SQ_s_429" receiveEvent="SQ_r_430"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_431" name="2 : consulterResultats(bu)" messageSort="synchCall" sendEvent="SQ_s_432" receiveEvent="SQ_r_433"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_434" name="3 : soumissions = getSoumissions(bu)" messageSort="synchCall" sendEvent="SQ_s_435" receiveEvent="SQ_r_436"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_437" name="4 : new(bu, soumissions)" messageSort="createMessage" sendEvent="SQ_s_438" receiveEvent="SQ_r_439"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_440" name="5 : questions = getQuestions()" messageSort="synchCall" sendEvent="SQ_s_441" receiveEvent="SQ_r_442"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_451" name="6 : new(q)" messageSort="createMessage" sendEvent="SQ_s_452" receiveEvent="SQ_r_453"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_458" name="7 : compter(s.getReponse(q))" messageSort="synchCall" sendEvent="SQ_s_459" receiveEvent="SQ_r_460"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_464" name="8 : new(q)" messageSort="createMessage" sendEvent="SQ_s_465" receiveEvent="SQ_r_466"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_471" name="9 : ajouter(s.getReponse(q))" messageSort="synchCall" sendEvent="SQ_s_472" receiveEvent="SQ_r_473"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_474" name="10 : nb = getNombreReponses()" messageSort="synchCall" sendEvent="SQ_s_475" receiveEvent="SQ_r_476"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_477" name="11 : maj(nb, res)" messageSort="synchCall" sendEvent="SQ_s_478" receiveEvent="SQ_r_479"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_484" name="12 : choisirQuestion(q2)" messageSort="synchCall" sendEvent="SQ_s_485" receiveEvent="SQ_r_486"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_487" name="13 : voirDetail(q2)" messageSort="synchCall" sendEvent="SQ_s_488" receiveEvent="SQ_r_489"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_490" name="14 : r2 = getResultat(q2)" messageSort="synchCall" sendEvent="SQ_s_491" receiveEvent="SQ_r_492"/>
+    <message xmi:type="uml:Message" xmi:id="SQ_m_493" name="15 : afficherDetail(r2)" messageSort="synchCall" sendEvent="SQ_s_494" receiveEvent="SQ_r_495"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>
