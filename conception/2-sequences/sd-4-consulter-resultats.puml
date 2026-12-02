@@ -10,18 +10,21 @@ actor "durand: Enquêteur" as E
 participant ": VueResultats" as V
 participant ": ControleurResultats" as C
 participant ": DepotQuestionnaires" as D
+participant "bu: Questionnaire" as Q
 participant "res: ResultatsQuestionnaire" as R
 
 E -> V : demanderResultats(bu)
 activate V
-V -> C : afficherResultats(bu)
+V -> C : consulterResultats(bu)
 activate C
 C -> D : soumissions = getSoumissions(bu)
 note right of D : [sLea, sTom]
 create R
 C -> R : new(bu, soumissions)
 activate R
-loop pour chaque question q de bu
+R -> Q : questions = getQuestions()
+note right of Q : parcours du Composite :\n[q1, q2, q3]
+loop pour chaque question q de questions
   alt q est une question à choix
     create ": ResultatQuestionChoix" as RC
     R -> RC : new(q)
@@ -46,7 +49,7 @@ deactivate V
 
 opt l'enquêteur clique sur une question (ici Q2)
   E -> V : choisirQuestion(q2)
-  V -> C : detailQuestion(q2)
+  V -> C : voirDetail(q2)
   activate C
   C -> R : r2 = getResultat(q2)
   C -> V : afficherDetail(r2)

@@ -33,6 +33,8 @@ Nous n'avons pas détaillé les cas très simples (monter un élément, clôture
 
 ## Nos choix
 
+- **Les opérations des DSS deviennent celles des contrôleurs.** Une action de l'acteur dans une séquence système (`choisirQuestionnaire`, `consulterResultats`, `voirDetail`…) garde le même nom quand on la retrouve dans le contrôleur des séquences détaillées et du diagramme de classes. Au début on avait changé certains noms en route, on les a harmonisés à la relecture.
+
 - **Le MVC suit le cours de patrons de conception (CM3).** La vue ne fait aucun traitement : elle transmet l'action de l'utilisateur au contrôleur. Le contrôleur demande au modèle de se modifier, puis il dit à la vue de se mettre à jour (`maj(...)`) ou d'afficher une erreur (`afficherErreur(...)`). C'est la même chose que l'exemple `meubleAchete` du cours.
 - **Le Composite sert à parcourir l'arbre** (comme `getPrix()` sur les colis dans le CM2). Pour compter les questions (SD 2) ou pour les récupérer dans l'ordre (SD 3), on demande à la section racine, qui transmet à ses éléments. Une question répond pour elle-même, une section transmet à ses enfants. Le questionnaire n'a pas besoin de savoir combien il y a de niveaux de sous-sections.
 - **Chaque question vérifie sa propre réponse** (`verifier`). Une question obligatoire refuse une réponse vide, une question à choix unique refuse plusieurs propositions. La soumission n'a qu'à faire la boucle. Dès qu'une réponse est mauvaise, on sort de la boucle (fragment `break`) et l'exception remonte jusqu'au contrôleur, qui demande à la vue de revenir à la bonne section et d'afficher l'erreur.

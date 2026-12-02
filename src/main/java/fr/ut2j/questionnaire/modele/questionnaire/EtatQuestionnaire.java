@@ -1,7 +1,7 @@
 package fr.ut2j.questionnaire.modele.questionnaire;
 
 /**
- * États du questionnaire (ex. EN_CONSTRUCTION, OUVERT, FERME), cf. diagramme états-transitions.
+ * États du questionnaire : EN_CONSTRUCTION, OUVERT, CLOTURE, cf. diagramme états-transitions.
  */
 public enum EtatQuestionnaire {
 

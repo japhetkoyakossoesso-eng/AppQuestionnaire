@@ -1,0 +1,140 @@
+@startuml classes-4-mvc
+' Diagramme de classes : vue, controleur et Main (patron MVC)
+' Les liens des contrôleurs vers le modèle et le stockage sont dans classes-5.
+' Comme dans l'exemple du cours (CM3, Meuble) : la vue garde son contrôleur,
+' le contrôleur garde la vue et le modèle ; les opérations privées « cliquer… »
+' de la vue sont les actions de l'utilisateur transmises au contrôleur.
+skinparam style strictuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 45
+skinparam ranksep 70
+hide circle
+hide empty members
+title vue et controleur : le patron MVC
+
+class "javax.swing::JFrame" as JFrame
+class "javax.swing::JPanel" as JPanel
+
+package vue {
+  class FenetrePrincipale {
+    + FenetrePrincipale(ce : ControleurEdition, cr : ControleurRemplissage, cres : ControleurResultats)
+    + afficherVue(p : JPanel) : void
+    - afficherAccueil() : void
+    - choisirProfil(enqueteur : boolean, nom : String) : void
+  }
+
+  class VueEditionQuestionnaire {
+    + VueEditionQuestionnaire(c : ControleurEdition)
+    + afficherListe(questionnaires : List<Questionnaire>) : void
+    + maj(q : Questionnaire) : void
+    + maj(racine : Section) : void
+    + afficherErreur(message : String) : void
+    - afficherArbre(racine : Section) : void
+    - cliquerNouveau() : void
+    - cliquerAjouterSection() : void
+    - cliquerAjouterQuestion() : void
+    - cliquerMonter() : void
+    - cliquerDescendre() : void
+    - cliquerSupprimer() : void
+    - cliquerOuvrir() : void
+  }
+
+  class VueRemplissage {
+    + VueRemplissage(c : ControleurRemplissage)
+    + afficherListe(questionnaires : List<Questionnaire>) : void
+    + afficherSection(s : Section) : void
+    + afficherErreur(message : String) : void
+    + afficherConfirmation() : void
+    - choisir(q : Questionnaire) : void
+    - cocher(q : QuestionChoix, p : Proposition) : void
+    - saisir(q : QuestionOuverte, texte : String) : void
+    - cliquerSectionSuivante() : void
+    - cliquerSectionPrecedente() : void
+    - cliquerSoumettre() : void
+  }
+
+  class VueResultats {
+    + VueResultats(c : ControleurResultats)
+    + afficherListe(questionnaires : List<Questionnaire>) : void
+    + maj(nb : int, res : ResultatsQuestionnaire) : void
+    + afficherDetail(r : ResultatQuestion) : void
+    + afficherErreur(message : String) : void
+    - demanderResultats(q : Questionnaire) : void
+    - choisirQuestion(q : Question) : void
+    - cliquerCloturer() : void
+  }
+}
+
+package controleur {
+  class ControleurEdition {
+    + ControleurEdition(depot : DepotQuestionnaires)
+    + setVue(v : VueEditionQuestionnaire) : void
+    + connecter(nom : String) : void
+    + creerQuestionnaire(titre : String, description : String) : void
+    + editer(q : Questionnaire) : void
+    + ajouterSection(parent : Section, titre : String) : void
+    + ajouterQuestion(s : Section, type : TypeQuestion, intitule : String, obligatoire : boolean, propositions : List<String>) : void
+    + monter(e : ElementQuestionnaire) : void
+    + descendre(e : ElementQuestionnaire) : void
+    + supprimer(e : ElementQuestionnaire) : void
+    + ouvrirQuestionnaire(q : Questionnaire) : void
+  }
+
+  enum TypeQuestion <<enumeration>> {
+    CHOIX_UNIQUE
+    CHOIX_MULTIPLE
+    OUVERTE
+  }
+
+  class ControleurRemplissage {
+    + ControleurRemplissage(depot : DepotQuestionnaires)
+    + setVue(v : VueRemplissage) : void
+    + connecter(nom : String) : void
+    + consulterQuestionnairesOuverts() : void
+    + choisirQuestionnaire(q : Questionnaire) : void
+    + repondre(q : QuestionChoix, choix : List<Proposition>) : void
+    + repondre(q : QuestionOuverte, texte : String) : void
+    + allerSection(s : Section) : void
+    + soumettre() : void
+  }
+
+  class ControleurResultats {
+    + ControleurResultats(depot : DepotQuestionnaires)
+    + setVue(v : VueResultats) : void
+    + consulterResultats(q : Questionnaire) : void
+    + voirDetail(q : Question) : void
+    + cloturerQuestionnaire(q : Questionnaire) : void
+  }
+}
+
+class Main {
+  + {static} main(args : String[]) : void
+}
+
+' --- Héritage Swing ---
+JFrame <|-- FenetrePrincipale
+JPanel <|-- VueEditionQuestionnaire
+JPanel <|-- VueRemplissage
+JPanel <|-- VueResultats
+
+' --- Vue <-> contrôleur (chacun connaît l'autre) ---
+FenetrePrincipale "1" *-- "1" VueEditionQuestionnaire
+FenetrePrincipale "1" *-- "1" VueRemplissage
+FenetrePrincipale "1" *-- "1" VueResultats
+VueEditionQuestionnaire "vue 1" -- "controleur 1" ControleurEdition
+VueRemplissage "vue 1" -- "controleur 1" ControleurRemplissage
+VueResultats "vue 1" -- "controleur 1" ControleurResultats
+FenetrePrincipale ..> ControleurEdition : connecter()
+FenetrePrincipale ..> ControleurRemplissage : connecter()
+
+ControleurEdition ..> TypeQuestion
+
+' --- Main crée tout ---
+Main ..> FenetrePrincipale : <<crée>>
+note right of Main
+  main() crée aussi le dépôt
+  et les trois contrôleurs,
+  puis les relie à leur vue (setVue)
+end note
+@enduml

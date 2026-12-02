@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?><XMI xmlns:UML="href://org.omg/UML/1.3" xmi.version="1.1">
+    <XMI.header>
+        <XMI.metamodel xmi.name="UML" xmi.version="1.3"/>
+    </XMI.header>
+    <XMI.content>
+        <UML:Model name="PlantUML" xmi.id="model1">
+            <UML:Namespace.ownedElement>
+                <UML:Class name="modele.questionnaire::Questionnaire" namespace="model1" xmi.id="cl0002">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class isAbstract="true" name="modele.questionnaire::Question" namespace="model1" xmi.id="cl0003">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="modele.reponse::Soumission" namespace="model1" xmi.id="cl0004">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class isAbstract="true" name="modele.reponse::Reponse" namespace="model1" xmi.id="cl0005">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="modele.questionnaire::Proposition" namespace="model1" xmi.id="cl0006">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="modele.questionnaire::QuestionChoix" namespace="model1" xmi.id="cl0007">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="modele.questionnaire::QuestionOuverte" namespace="model1" xmi.id="cl0008">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="ResultatsQuestionnaire" namespace="modele.resultat" xmi.id="cl0010">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="/nombreReponses : int" visibility="private" xmi.id="att31"/>
+                        <UML:Operation name="ResultatsQuestionnaire(q : Questionnaire, soumissions : List&lt;Soumission&gt;)" visibility="public" xmi.id="att32"/>
+                        <UML:Operation name="getNombreReponses() : int" visibility="public" xmi.id="att33"/>
+                        <UML:Operation name="getResultats() : List&lt;ResultatQuestion&gt;" visibility="public" xmi.id="att34"/>
+                        <UML:Operation name="getResultat(q : Question) : ResultatQuestion" visibility="public" xmi.id="att35"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class isAbstract="true" name="ResultatQuestion" namespace="modele.resultat" xmi.id="cl0011">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="ResultatQuestion(q : Question)" visibility="public" xmi.id="att36"/>
+                        <UML:Operation name="getQuestion() : Question" visibility="public" xmi.id="att37"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ResultatQuestionChoix" namespace="modele.resultat" xmi.id="cl0012">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="nbSelections : Map&lt;Proposition, Integer&gt;" visibility="private" xmi.id="att38"/>
+                        <UML:Operation name="ResultatQuestionChoix(q : QuestionChoix)" visibility="public" xmi.id="att39"/>
+                        <UML:Operation name="compter(r : Reponse) : void" visibility="public" xmi.id="att40"/>
+                        <UML:Operation name="getNombreSelections(p : Proposition) : int" visibility="public" xmi.id="att41"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ResultatQuestionOuverte" namespace="modele.resultat" xmi.id="cl0013">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="textes : List&lt;String&gt;" visibility="private" xmi.id="att42"/>
+                        <UML:Operation name="ResultatQuestionOuverte(q : QuestionOuverte)" visibility="public" xmi.id="att43"/>
+                        <UML:Operation name="ajouter(r : Reponse) : void" visibility="public" xmi.id="att44"/>
+                        <UML:Operation name="getTextes() : List&lt;String&gt;" visibility="public" xmi.id="att45"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Association namespace="model1" xmi.id="ass46">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass46" name="questionnaire 1" type="cl0002" xmi.id="end47">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass46" name="0..*" type="cl0010" xmi.id="end48">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="lit" namespace="model1" xmi.id="ass49">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass49" type="cl0004" xmi.id="end50">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass49" type="cl0010" xmi.id="end51">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass52">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd aggregation="composite" association="ass52" name="1" type="cl0010" xmi.id="end53">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass52" name="resultats 0..* {ordonnée}" type="cl0011" xmi.id="end54">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass55">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass55" name="question 1" type="cl0003" xmi.id="end56">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass55" name="0..*" type="cl0011" xmi.id="end57">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Generalization child="cl0012" name="" namespace="model1" parent="cl0011" xmi.id="ass58"/>
+                <UML:Generalization child="cl0013" name="" namespace="model1" parent="cl0011" xmi.id="ass59"/>
+                <UML:Association name="compte" namespace="model1" xmi.id="ass60">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass60" type="cl0012" xmi.id="end61">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass60" type="cl0005" xmi.id="end62">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="recopie" namespace="model1" xmi.id="ass63">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass63" type="cl0013" xmi.id="end64">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass63" type="cl0005" xmi.id="end65">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="compte par" namespace="model1" xmi.id="ass66">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass66" type="cl0012" xmi.id="end67">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass66" type="cl0006" xmi.id="end68">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass69">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass69" type="cl0012" xmi.id="end70">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass69" type="cl0007" xmi.id="end71">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass72">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass72" type="cl0013" xmi.id="end73">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass72" type="cl0008" xmi.id="end74">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass75">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass75" type="cl0010" xmi.id="end76">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass75" type="cl0029" xmi.id="end77">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+            </UML:Namespace.ownedElement>
+        </UML:Model>
+    </XMI.content>
+</XMI>

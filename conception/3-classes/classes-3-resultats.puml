@@ -1,0 +1,68 @@
+@startuml classes-3-resultats
+' Diagramme de classes : paquetage modele.resultat
+skinparam style strictuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 50
+skinparam ranksep 70
+hide circle
+hide empty members
+title modele.resultat : les résultats pour l'enquêteur
+
+class "modele.questionnaire::Questionnaire" as Questionnaire
+abstract class "modele.questionnaire::Question" as Question
+class "modele.reponse::Soumission" as Soumission
+abstract class "modele.reponse::Reponse" as Reponse
+class "modele.questionnaire::Proposition" as Proposition
+class "modele.questionnaire::QuestionChoix" as QuestionChoix
+class "modele.questionnaire::QuestionOuverte" as QuestionOuverte
+
+package "modele.resultat" {
+
+  class ResultatsQuestionnaire {
+    - /nombreReponses : int
+    + ResultatsQuestionnaire(q : Questionnaire, soumissions : List<Soumission>)
+    + getNombreReponses() : int
+    + getResultats() : List<ResultatQuestion>
+    + getResultat(q : Question) : ResultatQuestion
+  }
+
+  abstract class ResultatQuestion {
+    + ResultatQuestion(q : Question)
+    + getQuestion() : Question
+  }
+
+  class ResultatQuestionChoix {
+    - nbSelections : Map<Proposition, Integer>
+    + ResultatQuestionChoix(q : QuestionChoix)
+    + compter(r : Reponse) : void
+    + getNombreSelections(p : Proposition) : int
+  }
+
+  class ResultatQuestionOuverte {
+    - textes : List<String>
+    + ResultatQuestionOuverte(q : QuestionOuverte)
+    + ajouter(r : Reponse) : void
+    + getTextes() : List<String>
+  }
+}
+
+ResultatsQuestionnaire "0..*" -up-> "questionnaire 1" Questionnaire
+ResultatsQuestionnaire .up.> Soumission : lit
+ResultatsQuestionnaire "1" *--> "resultats 0..* {ordonnée}" ResultatQuestion
+ResultatQuestion "0..*" -up-> "question 1" Question
+ResultatQuestion <|-- ResultatQuestionChoix
+ResultatQuestion <|-- ResultatQuestionOuverte
+ResultatQuestionChoix ..> Reponse : compte
+ResultatQuestionOuverte ..> Reponse : recopie
+ResultatQuestionChoix ..> Proposition : compte par
+ResultatQuestionChoix ..> QuestionChoix
+ResultatQuestionOuverte ..> QuestionOuverte
+
+note right of ResultatsQuestionnaire
+  /nombreReponses est un attribut dérivé :
+  c'est le nombre de soumissions reçues.
+  Les résultats sont recalculés à chaque
+  consultation (rien n'est stocké à part).
+end note
+@enduml

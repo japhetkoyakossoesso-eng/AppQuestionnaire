@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?><XMI xmlns:UML="href://org.omg/UML/1.3" xmi.version="1.1">
+    <XMI.header>
+        <XMI.metamodel xmi.name="UML" xmi.version="1.3"/>
+    </XMI.header>
+    <XMI.content>
+        <UML:Model name="PlantUML" xmi.id="model1">
+            <UML:Namespace.ownedElement>
+                <UML:Class name="javax.swing::JFrame" namespace="model1" xmi.id="cl0002">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="javax.swing::JPanel" namespace="model1" xmi.id="cl0003">
+                    <UML:Classifier.feature/>
+                </UML:Class>
+                <UML:Class name="FenetrePrincipale" namespace="vue" xmi.id="cl0005">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="FenetrePrincipale(ce : ControleurEdition, cr : ControleurRemplissage, cres : ControleurResultats)" visibility="public" xmi.id="att32"/>
+                        <UML:Operation name="afficherVue(p : JPanel) : void" visibility="public" xmi.id="att33"/>
+                        <UML:Operation name="afficherAccueil() : void" visibility="private" xmi.id="att34"/>
+                        <UML:Operation name="choisirProfil(enqueteur : boolean, nom : String) : void" visibility="private" xmi.id="att35"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="VueEditionQuestionnaire" namespace="vue" xmi.id="cl0006">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="VueEditionQuestionnaire(c : ControleurEdition)" visibility="public" xmi.id="att36"/>
+                        <UML:Operation name="afficherListe(questionnaires : List&lt;Questionnaire&gt;) : void" visibility="public" xmi.id="att37"/>
+                        <UML:Operation name="maj(q : Questionnaire) : void" visibility="public" xmi.id="att38"/>
+                        <UML:Operation name="maj(racine : Section) : void" visibility="public" xmi.id="att39"/>
+                        <UML:Operation name="afficherErreur(message : String) : void" visibility="public" xmi.id="att40"/>
+                        <UML:Operation name="afficherArbre(racine : Section) : void" visibility="private" xmi.id="att41"/>
+                        <UML:Operation name="cliquerNouveau() : void" visibility="private" xmi.id="att42"/>
+                        <UML:Operation name="cliquerAjouterSection() : void" visibility="private" xmi.id="att43"/>
+                        <UML:Operation name="cliquerAjouterQuestion() : void" visibility="private" xmi.id="att44"/>
+                        <UML:Operation name="cliquerMonter() : void" visibility="private" xmi.id="att45"/>
+                        <UML:Operation name="cliquerDescendre() : void" visibility="private" xmi.id="att46"/>
+                        <UML:Operation name="cliquerSupprimer() : void" visibility="private" xmi.id="att47"/>
+                        <UML:Operation name="cliquerOuvrir() : void" visibility="private" xmi.id="att48"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="VueRemplissage" namespace="vue" xmi.id="cl0007">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="VueRemplissage(c : ControleurRemplissage)" visibility="public" xmi.id="att49"/>
+                        <UML:Operation name="afficherListe(questionnaires : List&lt;Questionnaire&gt;) : void" visibility="public" xmi.id="att50"/>
+                        <UML:Operation name="afficherSection(s : Section) : void" visibility="public" xmi.id="att51"/>
+                        <UML:Operation name="afficherErreur(message : String) : void" visibility="public" xmi.id="att52"/>
+                        <UML:Operation name="afficherConfirmation() : void" visibility="public" xmi.id="att53"/>
+                        <UML:Operation name="choisir(q : Questionnaire) : void" visibility="private" xmi.id="att54"/>
+                        <UML:Operation name="cocher(q : QuestionChoix, p : Proposition) : void" visibility="private" xmi.id="att55"/>
+                        <UML:Operation name="saisir(q : QuestionOuverte, texte : String) : void" visibility="private" xmi.id="att56"/>
+                        <UML:Operation name="cliquerSectionSuivante() : void" visibility="private" xmi.id="att57"/>
+                        <UML:Operation name="cliquerSectionPrecedente() : void" visibility="private" xmi.id="att58"/>
+                        <UML:Operation name="cliquerSoumettre() : void" visibility="private" xmi.id="att59"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="VueResultats" namespace="vue" xmi.id="cl0008">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="VueResultats(c : ControleurResultats)" visibility="public" xmi.id="att60"/>
+                        <UML:Operation name="afficherListe(questionnaires : List&lt;Questionnaire&gt;) : void" visibility="public" xmi.id="att61"/>
+                        <UML:Operation name="maj(nb : int, res : ResultatsQuestionnaire) : void" visibility="public" xmi.id="att62"/>
+                        <UML:Operation name="afficherDetail(r : ResultatQuestion) : void" visibility="public" xmi.id="att63"/>
+                        <UML:Operation name="afficherErreur(message : String) : void" visibility="public" xmi.id="att64"/>
+                        <UML:Operation name="demanderResultats(q : Questionnaire) : void" visibility="private" xmi.id="att65"/>
+                        <UML:Operation name="choisirQuestion(q : Question) : void" visibility="private" xmi.id="att66"/>
+                        <UML:Operation name="cliquerCloturer() : void" visibility="private" xmi.id="att67"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ControleurEdition" namespace="controleur" xmi.id="cl0010">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="ControleurEdition(depot : DepotQuestionnaires)" visibility="public" xmi.id="att68"/>
+                        <UML:Operation name="setVue(v : VueEditionQuestionnaire) : void" visibility="public" xmi.id="att69"/>
+                        <UML:Operation name="connecter(nom : String) : void" visibility="public" xmi.id="att70"/>
+                        <UML:Operation name="creerQuestionnaire(titre : String, description : String) : void" visibility="public" xmi.id="att71"/>
+                        <UML:Operation name="editer(q : Questionnaire) : void" visibility="public" xmi.id="att72"/>
+                        <UML:Operation name="ajouterSection(parent : Section, titre : String) : void" visibility="public" xmi.id="att73"/>
+                        <UML:Operation name="ajouterQuestion(s : Section, type : TypeQuestion, intitule : String, obligatoire : boolean, propositions : List&lt;String&gt;) : void" visibility="public" xmi.id="att74"/>
+                        <UML:Operation name="monter(e : ElementQuestionnaire) : void" visibility="public" xmi.id="att75"/>
+                        <UML:Operation name="descendre(e : ElementQuestionnaire) : void" visibility="public" xmi.id="att76"/>
+                        <UML:Operation name="supprimer(e : ElementQuestionnaire) : void" visibility="public" xmi.id="att77"/>
+                        <UML:Operation name="ouvrirQuestionnaire(q : Questionnaire) : void" visibility="public" xmi.id="att78"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="TypeQuestion" namespace="controleur" xmi.id="cl0011">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="CHOIX_UNIQUE" xmi.id="att79"/>
+                        <UML:Attribute name="CHOIX_MULTIPLE" xmi.id="att80"/>
+                        <UML:Attribute name="OUVERTE" xmi.id="att81"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ControleurRemplissage" namespace="controleur" xmi.id="cl0012">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="ControleurRemplissage(depot : DepotQuestionnaires)" visibility="public" xmi.id="att82"/>
+                        <UML:Operation name="setVue(v : VueRemplissage) : void" visibility="public" xmi.id="att83"/>
+                        <UML:Operation name="connecter(nom : String) : void" visibility="public" xmi.id="att84"/>
+                        <UML:Operation name="consulterQuestionnairesOuverts() : void" visibility="public" xmi.id="att85"/>
+                        <UML:Operation name="choisirQuestionnaire(q : Questionnaire) : void" visibility="public" xmi.id="att86"/>
+                        <UML:Operation name="repondre(q : QuestionChoix, choix : List&lt;Proposition&gt;) : void" visibility="public" xmi.id="att87"/>
+                        <UML:Operation name="repondre(q : QuestionOuverte, texte : String) : void" visibility="public" xmi.id="att88"/>
+                        <UML:Operation name="allerSection(s : Section) : void" visibility="public" xmi.id="att89"/>
+                        <UML:Operation name="soumettre() : void" visibility="public" xmi.id="att90"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ControleurResultats" namespace="controleur" xmi.id="cl0013">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="ControleurResultats(depot : DepotQuestionnaires)" visibility="public" xmi.id="att91"/>
+                        <UML:Operation name="setVue(v : VueResultats) : void" visibility="public" xmi.id="att92"/>
+                        <UML:Operation name="consulterResultats(q : Questionnaire) : void" visibility="public" xmi.id="att93"/>
+                        <UML:Operation name="voirDetail(q : Question) : void" visibility="public" xmi.id="att94"/>
+                        <UML:Operation name="cloturerQuestionnaire(q : Questionnaire) : void" visibility="public" xmi.id="att95"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Main" namespace="model1" xmi.id="cl0014">
+                    <UML:Classifier.feature>
+                        <UML:Operation name="main(args : String[]) : void" visibility="public" xmi.id="att96"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Generalization child="cl0005" name="" namespace="model1" parent="cl0002" xmi.id="ass97"/>
+                <UML:Generalization child="cl0006" name="" namespace="model1" parent="cl0003" xmi.id="ass98"/>
+                <UML:Generalization child="cl0007" name="" namespace="model1" parent="cl0003" xmi.id="ass99"/>
+                <UML:Generalization child="cl0008" name="" namespace="model1" parent="cl0003" xmi.id="ass100"/>
+                <UML:Association namespace="model1" xmi.id="ass101">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd aggregation="composite" association="ass101" name="1" type="cl0005" xmi.id="end102">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass101" name="1" type="cl0006" xmi.id="end103">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass104">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd aggregation="composite" association="ass104" name="1" type="cl0005" xmi.id="end105">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass104" name="1" type="cl0007" xmi.id="end106">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass107">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd aggregation="composite" association="ass107" name="1" type="cl0005" xmi.id="end108">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass107" name="1" type="cl0008" xmi.id="end109">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass110">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass110" name="vue 1" type="cl0006" xmi.id="end111">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass110" name="controleur 1" type="cl0010" xmi.id="end112">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass113">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass113" name="vue 1" type="cl0007" xmi.id="end114">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass113" name="controleur 1" type="cl0012" xmi.id="end115">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass116">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass116" name="vue 1" type="cl0008" xmi.id="end117">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass116" name="controleur 1" type="cl0013" xmi.id="end118">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="connecter()" namespace="model1" xmi.id="ass119">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass119" type="cl0005" xmi.id="end120">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass119" type="cl0010" xmi.id="end121">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="connecter()" namespace="model1" xmi.id="ass122">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass122" type="cl0005" xmi.id="end123">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass122" type="cl0012" xmi.id="end124">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass125">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass125" type="cl0010" xmi.id="end126">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass125" type="cl0011" xmi.id="end127">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="«crée»" namespace="model1" xmi.id="ass128">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass128" type="cl0014" xmi.id="end129">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass128" type="cl0005" xmi.id="end130">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass131">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass131" type="cl0014" xmi.id="end132">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass131" type="cl0030" xmi.id="end133">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+            </UML:Namespace.ownedElement>
+        </UML:Model>
+    </XMI.content>
+</XMI>

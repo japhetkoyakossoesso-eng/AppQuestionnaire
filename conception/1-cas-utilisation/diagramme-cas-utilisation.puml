@@ -1,4 +1,4 @@
-@startuml cas-utilisation
+@startuml diagramme-cas-utilisation
 ' Notre diagramme des cas d'utilisation pour AppQuestionnaire (projet COO 2026)
 ' Pour générer l'image : plantuml -charset UTF-8 diagramme-cas-utilisation.puml
 ' (ou coller ce fichier sur plantuml.com)

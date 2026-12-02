@@ -40,6 +40,7 @@ stockage ..> questionnaire
 stockage ..> reponse
 
 reponse ..> questionnaire
+questionnaire ..> reponse : verifier(r : Reponse)
 resultat ..> reponse
 resultat ..> questionnaire
 questionnaire ..> utilisateur

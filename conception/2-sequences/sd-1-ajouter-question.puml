@@ -1,5 +1,5 @@
 @startuml sd-1-ajouter-question
-' Séquence détaillée : UC4b, scénario S1
+' Séquence détaillée : UC4a (question à choix unique), scénario S1
 ' Mme Durand ajoute Q2 (choix unique) dans la sous-section « Horaires ».
 ' Notation du cours : cadre « interaction », objets « nom: Classe »,
 ' messages numérotés, valeur retournée écrite « x = message ».
@@ -42,7 +42,9 @@ alt m et intitulé non vide et au moins 2 propositions
   activate V
   V -> V : afficherArbre(racine)
   deactivate V
-else sinon
+else le questionnaire n'est plus en construction (non m)
+  C -> V : afficherErreur("le questionnaire n'est plus modifiable")
+else intitulé vide ou moins de 2 propositions
   C -> V : afficherErreur("question incomplète")
 end
 deactivate C

@@ -1,0 +1,73 @@
+@startuml classes-2-reponses
+' Diagramme de classes : paquetage modele.reponse
+' Les classes grisées en haut viennent de modele.questionnaire et de Java :
+' on les rappelle sans leur détail (voir classes-1-questionnaire).
+skinparam style strictuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 50
+skinparam ranksep 70
+hide circle
+hide empty members
+title modele.reponse : les soumissions des participants
+
+class "modele.questionnaire::Questionnaire" as Questionnaire
+abstract class "modele.questionnaire::Question" as Question
+class "modele.questionnaire::Proposition" as Proposition
+class "java.lang::Exception" as Exception
+
+package "modele.reponse" {
+
+  class Soumission {
+    + Soumission(questionnaire : Questionnaire)
+    + getQuestionnaire() : Questionnaire
+    + ajouterReponse(r : Reponse) : void
+    + getReponse(q : Question) : Reponse
+    + getReponses() : List<Reponse>
+    + valider() : void
+  }
+
+  abstract class Reponse {
+    + Reponse(question : Question)
+    + getQuestion() : Question
+    + {abstract} estVide() : boolean
+  }
+
+  class ReponseChoix {
+    + ReponseChoix(question : QuestionChoix, choix : List<Proposition>)
+    + getChoix() : List<Proposition>
+    + estVide() : boolean
+  }
+
+  class ReponseTexte {
+    - texte : String
+    + ReponseTexte(question : QuestionOuverte, texte : String)
+    + getTexte() : String
+    + estVide() : boolean
+  }
+
+  class ReponseInvalideException {
+    + ReponseInvalideException(question : Question, message : String)
+    + getQuestion() : Question
+  }
+}
+
+Soumission "0..*" -up-> "questionnaire 1" Questionnaire
+Soumission "1" *--> "reponses 0..*" Reponse
+Reponse "0..*" -up-> "question 1" Question
+Reponse <|-- ReponseChoix
+Reponse <|-- ReponseTexte
+ReponseChoix "0..*" -up-> "choix 0..*" Proposition
+Exception <|-- ReponseInvalideException
+ReponseInvalideException "0..*" -up-> "question 1" Question
+Soumission ..> ReponseInvalideException : <<lève>>
+
+note left of Soumission
+  valider() demande à chaque question
+  du questionnaire de vérifier sa réponse
+  (q.verifier(getReponse(q))). La première
+  erreur lève une ReponseInvalideException.
+  ajouterReponse(r) remplace l'ancienne
+  réponse à la même question.
+end note
+@enduml

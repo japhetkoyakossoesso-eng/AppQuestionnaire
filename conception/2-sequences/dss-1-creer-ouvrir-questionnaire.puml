@@ -34,7 +34,7 @@ loop tant que l'enquêteur modifie la structure (UC2)
   A --> E : arbre du questionnaire mis à jour
 end
 
-E -> A : ouvrirQuestionnaire()
+E -> A : ouvrirQuestionnaire(questionnaire)
 alt au moins une question (S1)
   A --> E : questionnaire ouvert aux réponses
 else aucune question (S5)

@@ -5,3 +5,7 @@ bin/
 .project
 *.class
 .DS_Store
+
+# Espace de travail Eclipse et outils
+.metadata/
+.github/modernize/

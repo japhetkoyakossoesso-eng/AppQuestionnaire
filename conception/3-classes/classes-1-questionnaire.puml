@@ -1,0 +1,153 @@
+@startuml classes-1-questionnaire
+' Diagramme de classes : paquetage modele.questionnaire (patron Composite)
+' Notation du cours (UML partie 1-2) : + public, - privé, # protégé,
+' classe abstraite et opération abstraite en italique, {ordonnée},
+' multiplicités sur les rôles, losange plein = composition.
+skinparam style strictuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 60
+hide circle
+hide empty members
+title modele.questionnaire : le questionnaire et son arbre (Composite)
+
+package "modele.questionnaire" {
+
+  class Questionnaire {
+    - titre : String
+    - description : String
+    - etat : EtatQuestionnaire = EN_CONSTRUCTION
+    + Questionnaire(titre : String, description : String, auteur : Enqueteur)
+    + getTitre() : String
+    + getDescription() : String
+    + getEtat() : EtatQuestionnaire
+    + getAuteur() : Enqueteur
+    + getRacine() : Section
+    + estModifiable() : boolean
+    + estOuvert() : boolean
+    + ouvrir() : void
+    + cloturer() : void
+    + compterQuestions() : int
+    + getQuestions() : List<Question>
+  }
+
+  enum EtatQuestionnaire <<enumeration>> {
+    EN_CONSTRUCTION
+    OUVERT
+    CLOTURE
+  }
+
+  abstract class ElementQuestionnaire {
+    + getParent() : Section
+    # setParent(s : Section) : void
+    + {abstract} getLibelle() : String
+    + {abstract} compterQuestions() : int
+    + {abstract} getQuestions() : List<Question>
+  }
+
+  class Section {
+    - titre : String
+    + Section(titre : String)
+    + getLibelle() : String
+    + ajouter(e : ElementQuestionnaire) : void
+    + supprimer(e : ElementQuestionnaire) : void
+    + monter(e : ElementQuestionnaire) : void
+    + descendre(e : ElementQuestionnaire) : void
+    + getElements() : List<ElementQuestionnaire>
+    + compterQuestions() : int
+    + getQuestions() : List<Question>
+  }
+
+  abstract class Question {
+    - intitule : String
+    - obligatoire : boolean
+    + Question(intitule : String, obligatoire : boolean)
+    + getLibelle() : String
+    + estObligatoire() : boolean
+    + compterQuestions() : int
+    + getQuestions() : List<Question>
+    + verifier(r : Reponse) : void
+  }
+
+  abstract class QuestionChoix {
+    + QuestionChoix(intitule : String, obligatoire : boolean)
+    + ajouterProposition(libelle : String) : void
+    + getPropositions() : List<Proposition>
+    + verifier(r : Reponse) : void
+  }
+
+  class QuestionChoixUnique {
+    + QuestionChoixUnique(intitule : String, obligatoire : boolean)
+    + verifier(r : Reponse) : void
+  }
+
+  class QuestionChoixMultiple {
+    + QuestionChoixMultiple(intitule : String, obligatoire : boolean)
+  }
+
+  class QuestionOuverte {
+    + QuestionOuverte(intitule : String, obligatoire : boolean)
+    + verifier(r : Reponse) : void
+  }
+
+  class Proposition {
+    - libelle : String
+    + Proposition(libelle : String)
+    + getLibelle() : String
+  }
+}
+
+package "modele.utilisateur" {
+  abstract class Utilisateur {
+    - nom : String
+    + Utilisateur(nom : String)
+    + getNom() : String
+  }
+  class Enqueteur {
+    + Enqueteur(nom : String)
+  }
+  class Participant {
+    + Participant(nom : String)
+  }
+}
+
+abstract class "modele.reponse::Reponse" as Reponse
+class "modele.reponse::ReponseInvalideException" as ReponseInvalideException
+
+' --- Patron Composite ---
+ElementQuestionnaire <|-- Section
+ElementQuestionnaire <|-- Question
+Section "parent 0..1" *-- "elements 0..* {ordonnée}" ElementQuestionnaire
+
+' --- Héritage des questions ---
+Question <|-- QuestionChoix
+Question <|-- QuestionOuverte
+QuestionChoix <|-- QuestionChoixUnique
+QuestionChoix <|-- QuestionChoixMultiple
+QuestionChoix "1" *--> "propositions 2..* {ordonnée}" Proposition
+
+' --- Le questionnaire ---
+Questionnaire "0..1" *--> "racine 1              " Section
+note on link
+  {ou-exclusif} avec « parent » : une section
+  est soit la racine d'un questionnaire,
+  soit rangée dans une autre section
+end note
+Questionnaire "0..*" --> "auteur 1" Enqueteur
+Questionnaire ..> EtatQuestionnaire
+
+Utilisateur <|-- Enqueteur
+Utilisateur <|-- Participant
+
+Question ..> Reponse : vérifie
+Question ..> ReponseInvalideException : <<lève>>
+
+note left of ElementQuestionnaire
+  Composite : une section transmet
+  compterQuestions() et getQuestions()
+  à chacun de ses éléments, dans l'ordre.
+  Une question renvoie 1 (ou elle-même).
+end note
+
+@enduml

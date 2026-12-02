@@ -1,0 +1,54 @@
+@startuml classes-5-stockage
+' Diagramme de classes : ce que les contrôleurs utilisent dans le modèle,
+' et le paquetage stockage. Les contrôleurs sont détaillés dans classes-4-mvc.
+skinparam style strictuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 80
+hide circle
+hide empty members
+title controleur, stockage et modèle : qui garde quoi
+
+package controleur {
+  class ControleurEdition
+  class ControleurRemplissage
+  class ControleurResultats
+}
+
+package stockage {
+  class DepotQuestionnaires {
+    + DepotQuestionnaires()
+    + enregistrer(q : Questionnaire) : void
+    + getQuestionnaires() : List<Questionnaire>
+    + getQuestionnairesOuverts() : List<Questionnaire>
+    + enregistrerSoumission(q : Questionnaire, s : Soumission) : void
+    + getSoumissions(q : Questionnaire) : List<Soumission>
+  }
+}
+
+class "modele.utilisateur::Enqueteur" as Enqueteur
+class "modele.questionnaire::Questionnaire" as Questionnaire
+class "modele.reponse::Soumission" as Soumission
+class "modele.utilisateur::Participant" as Participant
+class "modele.resultat::ResultatsQuestionnaire" as ResultatsQuestionnaire
+
+ControleurEdition "0..*" --> "depot 1" DepotQuestionnaires
+ControleurRemplissage "0..*" --> "depot 1" DepotQuestionnaires
+ControleurResultats "0..*" --> "depot 1" DepotQuestionnaires
+
+ControleurEdition "0..1" --> "enqueteur 0..1" Enqueteur
+ControleurEdition "0..1" --> "enEdition 0..1" Questionnaire
+ControleurRemplissage "0..1" --> "participant 0..1" Participant
+ControleurRemplissage "0..1" --> "enCours 0..1" Soumission
+ControleurResultats "0..1" --> "resultats 0..1" ResultatsQuestionnaire
+
+DepotQuestionnaires "1" o--> "questionnaires 0..*" Questionnaire
+DepotQuestionnaires "1" o--> "soumissions 0..*" Soumission
+
+note bottom of DepotQuestionnaires
+  Pour l'instant tout est gardé en mémoire
+  (des listes). Seules les soumissions
+  valides sont enregistrées.
+end note
+@enduml

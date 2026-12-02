@@ -9,7 +9,7 @@ Dans ce dossier :
 
 On a trois façons de faire :
 - sur le site <https://www.plantuml.com/plantuml> : on colle le contenu du `.puml` et on télécharge l'image ;
-- sur le Mac : on installe PlantUML avec `brew install plantuml`, puis on lance `plantuml -charset UTF-8 diagramme-cas-utilisation.puml` dans ce dossier (ça crée `cas-utilisation.png`) ;
+- sur le Mac : on installe PlantUML avec `brew install plantuml`, puis on lance `plantuml -charset UTF-8 diagramme-cas-utilisation.puml` dans ce dossier (ça crée `diagramme-cas-utilisation.png`) ;
 - dans Eclipse : on installe le plugin PlantUML depuis l'Eclipse Marketplace, puis on ouvre la vue PlantUML et on clique dans le fichier.
 
 Le sujet parle aussi du format XMI. PlantUML a bien une option pour ça (`-txmi:star`), mais quand on l'a essayée, les cas d'utilisation sont devenus des « composants », donc ce n'est pas utilisable ici. On rend le `.puml` et l'image, et on demandera à l'enseignante si ça lui va.

@@ -1,0 +1,113 @@
+@startuml classes-0-vue-ensemble
+' Vue d'ensemble : toutes les classes, sans attributs ni opérations.
+' Le détail de chaque partie est dans classes-1 à classes-5.
+skinparam style strictuml
+skinparam monochrome true
+skinparam nodesep 40
+skinparam ranksep 60
+hide circle
+hide members
+title Vue d'ensemble du diagramme de classes
+
+class Main
+
+package vue {
+  class FenetrePrincipale
+  class VueEditionQuestionnaire
+  class VueRemplissage
+  class VueResultats
+}
+
+package controleur {
+  class ControleurEdition
+  class ControleurRemplissage
+  class ControleurResultats
+  enum TypeQuestion <<enumeration>>
+}
+
+package stockage {
+  class DepotQuestionnaires
+}
+
+package modele {
+  package questionnaire {
+    class Questionnaire
+    enum EtatQuestionnaire <<enumeration>>
+    abstract class ElementQuestionnaire
+    class Section
+    abstract class Question
+    abstract class QuestionChoix
+    class QuestionChoixUnique
+    class QuestionChoixMultiple
+    class QuestionOuverte
+    class Proposition
+  }
+  package reponse {
+    class Soumission
+    abstract class Reponse
+    class ReponseChoix
+    class ReponseTexte
+    class ReponseInvalideException
+  }
+  package resultat {
+    class ResultatsQuestionnaire
+    abstract class ResultatQuestion
+    class ResultatQuestionChoix
+    class ResultatQuestionOuverte
+  }
+  package utilisateur {
+    abstract class Utilisateur
+    class Enqueteur
+    class Participant
+  }
+}
+
+Main ..> FenetrePrincipale
+
+FenetrePrincipale *-- VueEditionQuestionnaire
+FenetrePrincipale *-- VueRemplissage
+FenetrePrincipale *-- VueResultats
+VueEditionQuestionnaire "1" -- "1" ControleurEdition
+VueRemplissage "1" -- "1" ControleurRemplissage
+VueResultats "1" -- "1" ControleurResultats
+ControleurEdition ..> TypeQuestion
+
+ControleurEdition --> "1" DepotQuestionnaires
+ControleurRemplissage --> "1" DepotQuestionnaires
+ControleurResultats --> "1" DepotQuestionnaires
+ControleurEdition --> "0..1" Enqueteur
+ControleurEdition --> "0..1" Questionnaire
+ControleurRemplissage --> "0..1" Participant
+ControleurRemplissage --> "0..1" Soumission
+ControleurResultats --> "0..1" ResultatsQuestionnaire
+DepotQuestionnaires o--> "0..*" Questionnaire
+DepotQuestionnaires o--> "0..*" Soumission
+
+Questionnaire *--> "1" Section
+Questionnaire --> "1" Enqueteur
+Questionnaire ..> EtatQuestionnaire
+ElementQuestionnaire <|-- Section
+ElementQuestionnaire <|-- Question
+Section "0..1" *-- "0..* {ordonnée}" ElementQuestionnaire
+Question <|-- QuestionChoix
+Question <|-- QuestionOuverte
+QuestionChoix <|-- QuestionChoixUnique
+QuestionChoix <|-- QuestionChoixMultiple
+QuestionChoix *--> "2..* {ordonnée}" Proposition
+Utilisateur <|-- Enqueteur
+Utilisateur <|-- Participant
+
+Soumission --> "1" Questionnaire
+Soumission *--> "0..*" Reponse
+Reponse <|-- ReponseChoix
+Reponse <|-- ReponseTexte
+Reponse --> "1" Question
+ReponseChoix --> "0..*" Proposition
+ReponseInvalideException --> "1" Question
+
+ResultatsQuestionnaire --> "1" Questionnaire
+ResultatsQuestionnaire *--> "0..* {ordonnée}" ResultatQuestion
+ResultatQuestion <|-- ResultatQuestionChoix
+ResultatQuestion <|-- ResultatQuestionOuverte
+ResultatQuestion --> "1" Question
+@enduml

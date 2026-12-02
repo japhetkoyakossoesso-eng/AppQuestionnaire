@@ -17,7 +17,7 @@ participant ": DepotQuestionnaires" as D
 
 == Choix du questionnaire ==
 P -> V : choisir(bu)
-V -> C : commencer(bu)
+V -> C : choisirQuestionnaire(bu)
 activate C
 create S
 C -> S : new(bu)
@@ -39,6 +39,9 @@ activate V
 V -> C : soumettre()
 activate C
 C -> Q : ouvert = estOuvert()
+alt non ouvert (le questionnaire a été clôturé entre-temps)
+  C -> V : afficherErreur("le questionnaire est clôturé")
+else ouvert
 C -> S : valider()
 activate S
 S -> Q : questions = getQuestions()
@@ -62,6 +65,7 @@ deactivate S
 note over C, QQ : si on arrive ici, toutes les réponses sont correctes (S2)
 C -> D : enregistrerSoumission(bu, s)
 C -> V : afficherConfirmation()
+end
 deactivate C
 deactivate V
 @enduml
