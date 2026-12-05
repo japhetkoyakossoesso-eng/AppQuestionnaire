@@ -1,0 +1,68 @@
+@startuml activite-1-creer-ouvrir
+' Diagramme d'activités : créer, construire puis ouvrir un questionnaire
+' (UC1 à UC7, scénarios S1 et S5). Couloirs : l'enquêteur et l'application.
+skinparam style strictuml
+skinparam monochrome true
+skinparam ConditionEndStyle hline
+title Activité « Créer et ouvrir un questionnaire » (S1, S5)
+
+|Enquêteur|
+start
+:Cliquer sur « Nouveau questionnaire »;
+repeat
+  :Saisir le titre et la description;
+  |Application|
+  :Vérifier le titre;
+repeat while () is ([titre vide])
+->[titre rempli];
+:Créer le questionnaire vide
+avec sa section racine;
+:Questionnaire\n&#91;en construction&#93;]
+repeat
+  :Afficher l'arbre du questionnaire;
+  |Enquêteur|
+  if () then ([ajouter une question] (UC4))
+    :Choisir la section, le type,
+    l'intitulé et « obligatoire »;
+    if () then ([question à choix])
+      :Saisir les propositions;
+    else ([question ouverte])
+    endif
+    |Application|
+    if () then ([intitulé vide ou
+moins de 2 propositions])
+      :Afficher une erreur;
+    else ([question correcte])
+      :Créer la question et l'ajouter
+      en dernier dans la section;
+    endif
+  else ([autre modification] (UC3, UC5, UC6))
+    |Enquêteur|
+    :Choisir l'élément et l'action :
+    ajouter une section, monter,
+    descendre ou supprimer;
+    |Application|
+    :Appliquer la modification
+    dans l'arbre des sections;
+  endif
+  |Enquêteur|
+repeat while () is ([continuer à modifier])
+->[ouvrir aux réponses];
+:Cliquer sur « Ouvrir aux réponses »;
+|Application|
+:Compter les questions
+(parcours du Composite);
+if () then ([aucune question] (S5))
+  :Afficher « questionnaire vide »;
+  :Questionnaire\n&#91;en construction&#93;]
+  stop
+else ([au moins une question] (S1))
+  :Passer le questionnaire à l'état ouvert
+  et l'enregistrer dans le dépôt;
+  :Questionnaire\n&#91;ouvert&#93;]
+  |Enquêteur|
+  :Voir le questionnaire passer
+  à l'état « ouvert »;
+  stop
+endif
+@enduml

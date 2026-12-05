@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="AC2_model_47" name="AppQuestionnaire - activite-2-remplir-soumettre">
+  <packagedElement xmi:type="uml:Activity" xmi:id="AC2_activite2remplirsoum_48" name="Activité « Remplir et soumettre un questionnaire » (S2, S3)">
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC2_part_1" name="Participant"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC2_part_2" name="Application"/>
+    <node xmi:type="uml:InitialNode" xmi:id="AC2_initial_3" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Afficherlalistedesqu_5" name="Afficher la liste des questionnaires ouverts" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Choisirunquestionnai_7" name="Choisir un questionnaire" inPartition="AC2_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Crerunesoumissionvid_9" name="Créer une soumission vide" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC2_Soumissionencours_11" name="Soumission [en cours]" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC2_merge_13" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC2_merge_15" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Afficherlasectioncho_17" name="Afficher la section choisie (au début la première ; après une erreur, celle de la question fautive, avec un message). Les réponses déjà données restent affichées" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Rpondreauxquestionsd_19" name="Répondre aux questions de la section (cocher ou écrire un texte)" inPartition="AC2_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Rangerchaquerponseda_21" name="Ranger chaque réponse dans la soumission (une nouvelle réponse remplace l'ancienne)" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC2_decision_23" name="" inPartition="AC2_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_CliquersurSoumettre_25" name="Cliquer sur « Soumettre »" inPartition="AC2_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC2_decision_27" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Afficherquestionnair_29" name="Afficher « questionnaire clôturé »" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC2_final_31" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Vrifierlesrponsesact_33" name="Vérifier les réponses (activité 3)" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC2_decision_35" name="" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Enregistrerlasoumiss_37" name="Enregistrer la soumission dans le dépôt" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC2_Soumissionenregistre_39" name="Soumission [enregistrée]" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Afficheruneconfirmat_41" name="Afficher une confirmation" inPartition="AC2_part_2"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC2_Lirelaconfirmation_43" name="Lire la confirmation" inPartition="AC2_part_1"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC2_final_45" name="" inPartition="AC2_part_1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_49" source="AC2_initial_3" target="AC2_Afficherlalistedesqu_5"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_50" source="AC2_Afficherlalistedesqu_5" target="AC2_Choisirunquestionnai_7"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_51" source="AC2_Choisirunquestionnai_7" target="AC2_Crerunesoumissionvid_9"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC2_f_52" source="AC2_Crerunesoumissionvid_9" target="AC2_Soumissionencours_11"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_53" source="AC2_Afficherlasectioncho_17" target="AC2_Rpondreauxquestionsd_19"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_54" source="AC2_Rpondreauxquestionsd_19" target="AC2_Rangerchaquerponseda_21"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_55" source="AC2_merge_15" target="AC2_Afficherlasectioncho_17"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_56" source="AC2_Rangerchaquerponseda_21" target="AC2_decision_23"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_57" source="AC2_decision_23" target="AC2_merge_15">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_58"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_59"><body>aller à la section suivante ou précédente</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_60" source="AC2_decision_23" target="AC2_CliquersurSoumettre_25">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_61"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_62"><body>soumettre</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_63" source="AC2_Afficherquestionnair_29" target="AC2_final_31"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_64" source="AC2_decision_27" target="AC2_Afficherquestionnair_29">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_65"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_66"><body>questionnaire clôturé entre-temps</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_67" source="AC2_CliquersurSoumettre_25" target="AC2_decision_27"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_68" source="AC2_decision_27" target="AC2_Vrifierlesrponsesact_33">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_69"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_70"><body>questionnaire ouvert</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_71" source="AC2_merge_13" target="AC2_merge_15"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_72" source="AC2_Vrifierlesrponsesact_33" target="AC2_decision_35"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_73" source="AC2_decision_35" target="AC2_merge_13">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_74"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_75"><body>une réponse invalide (S3)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC2_f_76" source="AC2_Soumissionencours_11" target="AC2_merge_13"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_77" source="AC2_decision_35" target="AC2_Enregistrerlasoumiss_37">
+      <guard xmi:type="uml:Constraint" xmi:id="AC2_g_78"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC2_e_79"><body>tout est valide (S2)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC2_f_80" source="AC2_Enregistrerlasoumiss_37" target="AC2_Soumissionenregistre_39"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC2_f_81" source="AC2_Soumissionenregistre_39" target="AC2_Afficheruneconfirmat_41"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_82" source="AC2_Afficheruneconfirmat_41" target="AC2_Lirelaconfirmation_43"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC2_f_83" source="AC2_Lirelaconfirmation_43" target="AC2_final_45"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

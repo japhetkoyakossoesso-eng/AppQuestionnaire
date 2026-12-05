@@ -1,0 +1,65 @@
+@startuml activite-4-resultats-cloture
+' Diagramme d'activités : consulter les résultats puis clôturer
+' (UC8 à UC12, scénario S4). Couloirs : l'enquêteur et l'application.
+' La barre de synchronisation montre deux calculs indépendants.
+skinparam style strictuml
+skinparam monochrome true
+skinparam ConditionEndStyle hline
+title Activité « Consulter les résultats et clôturer » (S4)
+
+|Enquêteur|
+start
+:Choisir un de ses questionnaires
+et cliquer sur « Résultats »;
+|Application|
+if () then ([en construction])
+  :Afficher « pas encore ouvert »;
+  stop
+else ([ouvert ou clôturé])
+endif
+:Récupérer les soumissions
+du questionnaire dans le dépôt;
+fork
+  :Compter les soumissions
+  (nombre de réponses, UC10);
+fork again
+  :Pour chaque question, compter
+  les sélections par proposition
+  ou recopier les textes;
+end fork
+:ResultatsQuestionnaire\n&#91;calculés&#93;]
+:Afficher le nombre de réponses
+et la liste des questions;
+|Enquêteur|
+repeat
+  :Sélectionner une question;
+  |Application|
+  if () then ([question à choix])
+    :Afficher le nombre de sélections
+    de chaque proposition (UC11);
+  else ([question ouverte])
+    :Afficher toutes les réponses
+    écrites (UC12);
+  endif
+  |Enquêteur|
+repeat while () is ([voir une autre question])
+->[fini];
+if () then ([questionnaire ouvert et
+l'enquêteur veut clôturer])
+  :Cliquer sur « Clôturer »;
+  |Application|
+  :Demander une confirmation;
+  |Enquêteur|
+  if () then ([confirme])
+    |Application|
+    :Passer le questionnaire à l'état clôturé
+    et l'enregistrer dans le dépôt;
+    :Questionnaire\n&#91;clôturé&#93;]
+  else ([annule])
+  endif
+else ([sinon])
+endif
+|Enquêteur|
+:Fermer l'écran des résultats;
+stop
+@enduml

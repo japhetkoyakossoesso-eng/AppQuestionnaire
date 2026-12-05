@@ -1,0 +1,44 @@
+@startuml activite-3-verifier-soumission
+' Diagramme d'activités : l'opération Soumission.valider() (UC17),
+' appelée par le contrôleur quand le participant soumet (S2, S3).
+' Ici les couloirs sont des objets et non des acteurs : on suit
+' qui fait quoi entre la soumission et chaque question.
+skinparam style strictuml
+skinparam monochrome true
+skinparam ConditionEndStyle hline
+title Activité « Vérifier une soumission » : Soumission.valider()
+
+|s: Soumission|
+start
+:questions = questionnaire.getQuestions()
+(parcours du Composite, dans l'ordre);
+while () is ([il reste une question q])
+  :r = getReponse(q)
+  (null si pas de réponse);
+  |q: Question|
+  :verifier(r);
+  if () then ([q obligatoire et
+r absente ou vide])
+    :Lever ReponseInvalideException(q)
+    « question obligatoire »;
+    stop
+  elseif () then ([q à choix unique et
+plus d'une proposition cochée])
+    :Lever ReponseInvalideException(q)
+    « une seule réponse possible »;
+    stop
+  else ([réponse correcte])
+  endif
+  |s: Soumission|
+endwhile ([plus de question])
+:Toutes les réponses sont valides
+(valider() se termine normalement);
+stop
+
+floating note left
+  Une exception arrête tout de suite
+  la vérification : le contrôleur la
+  rattrape et affiche la section de q
+  (scénario S3, question Q2).
+end note
+@enduml

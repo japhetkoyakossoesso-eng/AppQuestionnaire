@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="AC0_model_34" name="AppQuestionnaire - activite-0-mener-enquete">
+  <packagedElement xmi:type="uml:Activity" xmi:id="AC0_activite0menerenquet_35" name="Activité « Mener une enquête » (vue d'ensemble)">
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC0_part_1" name="Enquêteur"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC0_part_6" name="Application"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC0_part_15" name="Participant"/>
+    <node xmi:type="uml:InitialNode" xmi:id="AC0_initial_2" name="" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Creretconstruirelequ_4" name="Créer et construire le questionnaire (activité 1)" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC0_Questionnaireenconst_7" name="Questionnaire [en construction]" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Ouvrirlequestionnair_9" name="Ouvrir le questionnaire aux réponses (activité 1)" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC0_Questionnaireouvert_11" name="Questionnaire [ouvert]" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:ForkNode" xmi:id="AC0_fork_13" name="" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Rempliretsoumettrele_16" name="Remplir et soumettre le questionnaire (activité 2, une fois par participant)" inPartition="AC0_part_15"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Vrifierpuisenregistr_18" name="Vérifier puis enregistrer la soumission (activité 3)" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC0_Soumissionenregistre_20" name="Soumission [enregistrée]" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Consulterlesrsultats_22" name="Consulter les résultats provisoires (activité 4)" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:JoinNode" xmi:id="AC0_join_24" name="" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Clturerlequestionnai_26" name="Clôturer le questionnaire (activité 4)" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC0_Questionnairecltur_28" name="Questionnaire [clôturé]" inPartition="AC0_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC0_Consulterlesrsultats_30" name="Consulter les résultats définitifs (activité 4)" inPartition="AC0_part_1"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC0_final_32" name="" inPartition="AC0_part_1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_36" source="AC0_initial_2" target="AC0_Creretconstruirelequ_4"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_37" source="AC0_Creretconstruirelequ_4" target="AC0_Questionnaireenconst_7"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_38" source="AC0_Questionnaireenconst_7" target="AC0_Ouvrirlequestionnair_9"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_39" source="AC0_Ouvrirlequestionnair_9" target="AC0_Questionnaireouvert_11"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_40" source="AC0_Rempliretsoumettrele_16" target="AC0_Vrifierpuisenregistr_18"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_41" source="AC0_Vrifierpuisenregistr_18" target="AC0_Soumissionenregistre_20"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_42" source="AC0_fork_13" target="AC0_Rempliretsoumettrele_16"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_43" source="AC0_fork_13" target="AC0_Consulterlesrsultats_22"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_44" source="AC0_Soumissionenregistre_20" target="AC0_join_24"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_45" source="AC0_Consulterlesrsultats_22" target="AC0_join_24"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_46" source="AC0_Questionnaireouvert_11" target="AC0_fork_13"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_47" source="AC0_join_24" target="AC0_Clturerlequestionnai_26"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_48" source="AC0_Clturerlequestionnai_26" target="AC0_Questionnairecltur_28"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC0_f_49" source="AC0_Questionnairecltur_28" target="AC0_Consulterlesrsultats_30"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC0_f_50" source="AC0_Consulterlesrsultats_30" target="AC0_final_32"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

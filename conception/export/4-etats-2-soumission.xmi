@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="ST2_model_10" name="AppQuestionnaire - etats-2-soumission">
+  <packagedElement xmi:type="uml:StateMachine" xmi:id="ST2_etats2soumission_11" name="Machine à états d'une Soumission (remplissage par un participant)">
+    <region xmi:type="uml:Region" xmi:id="ST2_r_12" name="">
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="ST2_init_8" kind="initial"/>
+      <subvertex xmi:type="uml:FinalState" xmi:id="ST2_final_9" name=""/>
+      <subvertex xmi:type="uml:State" xmi:id="ST2_EnCours_1" name="En cours de remplissage">
+        <region xmi:type="uml:Region" xmi:id="ST2_r_13" name="">
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="ST2_init_3" kind="initial"/>
+          <subvertex xmi:type="uml:State" xmi:id="ST2_SectionAffichee_2" name="Section affichée">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_14" name="vue.afficherSection(section)"><body>vue.afficherSection(section)</body></entry>
+          </subvertex>
+          <transition xmi:type="uml:Transition" xmi:id="ST2_t_15" name="/ section = première section" kind="external" source="ST2_init_3" target="ST2_SectionAffichee_2">
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_16" name="section = première section"><body>section = première section</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST2_t_17" name="allerSection(s) / section = s" kind="external" source="ST2_SectionAffichee_2" target="ST2_SectionAffichee_2">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_18" name="allerSection(s)"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_19" name="section = s"><body>section = s</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST2_t_20" name="repondre(q, choix) / ajouterReponse(new ReponseChoix(q, choix))" kind="internal" source="ST2_SectionAffichee_2" target="ST2_SectionAffichee_2">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_21" name="repondre(q, choix)"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_22" name="ajouterReponse(new ReponseChoix(q, choix))"><body>ajouterReponse(new ReponseChoix(q, choix))</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST2_t_23" name="repondre(q, texte) / ajouterReponse(new ReponseTexte(q, texte))" kind="internal" source="ST2_SectionAffichee_2" target="ST2_SectionAffichee_2">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_24" name="repondre(q, texte)"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_25" name="ajouterReponse(new ReponseTexte(q, texte))"><body>ajouterReponse(new ReponseTexte(q, texte))</body></effect>
+          </transition>
+        </region>
+      </subvertex>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="ST2_c1_4" name="c1" kind="choice"/>
+      <subvertex xmi:type="uml:State" xmi:id="ST2_Verification_5" name="En vérification">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_26" name="valider()"><body>valider()</body></doActivity>
+      </subvertex>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="ST2_c2_6" name="c2" kind="choice"/>
+      <subvertex xmi:type="uml:State" xmi:id="ST2_Enregistree_7" name="Enregistrée">
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_27" name="depot.enregistrerSoumission(q, this)"><body>depot.enregistrerSoumission(q, this)</body></entry>
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_28" name="vue.afficherConfirmation()"><body>vue.afficherConfirmation()</body></entry>
+      </subvertex>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_29" name="choisirQuestionnaire(q) [q.estOuvert()] / s = new Soumission(q)" kind="external" source="ST2_init_8" target="ST2_EnCours_1">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_30" name="choisirQuestionnaire(q)"/>
+        <guard xmi:type="uml:Constraint" xmi:id="ST2_g_31"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST2_e_32"><body>q.estOuvert()</body></specification></guard>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_33" name="s = new Soumission(q)"><body>s = new Soumission(q)</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_34" name="soumettre()" kind="external" source="ST2_EnCours_1" target="ST2_c1_4">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_35" name="soumettre()"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_36" name="[q.estOuvert()]" kind="external" source="ST2_c1_4" target="ST2_Verification_5">
+        <guard xmi:type="uml:Constraint" xmi:id="ST2_g_37"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST2_e_38"><body>q.estOuvert()</body></specification></guard>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_39" name='[non q.estOuvert()] / vue.afficherErreur("questionnaire clôturé")' kind="external" source="ST2_c1_4" target="ST2_final_9">
+        <guard xmi:type="uml:Constraint" xmi:id="ST2_g_40"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST2_e_41"><body>non q.estOuvert()</body></specification></guard>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_42" name='vue.afficherErreur("questionnaire clôturé")'><body>vue.afficherErreur("questionnaire clôturé")</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_43" name="" kind="external" source="ST2_Verification_5" target="ST2_c2_6">
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_44" name="[toutes les réponses sont valides] (S2)" kind="external" source="ST2_c2_6" target="ST2_Enregistree_7">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_45" name="(S2)"/>
+        <guard xmi:type="uml:Constraint" xmi:id="ST2_g_46"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST2_e_47"><body>toutes les réponses sont valides</body></specification></guard>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_48" name='[ReponseInvalideException(q2)] (S3) / section = section de q2 ; vue.afficherErreur("Q2 est obligatoire")' kind="external" source="ST2_c2_6" target="ST2_EnCours_1">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_49" name="(S3)"/>
+        <guard xmi:type="uml:Constraint" xmi:id="ST2_g_50"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST2_e_51"><body>ReponseInvalideException(q2)</body></specification></guard>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_52" name='section = section de q2 ; vue.afficherErreur("Q2 est obligatoire")'><body>section = section de q2 ; vue.afficherErreur("Q2 est obligatoire")</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST2_t_53" name="fermer() / abandon : rien n'est enregistré" kind="external" source="ST2_EnCours_1" target="ST2_final_9">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST2_tr_54" name="fermer()"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST2_b_55" name="abandon : rien n'est enregistré"><body>abandon : rien n'est enregistré</body></effect>
+      </transition>
+    </region>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

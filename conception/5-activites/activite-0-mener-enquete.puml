@@ -1,0 +1,45 @@
+@startuml activite-0-mener-enquete
+' Diagramme d'activités : vue d'ensemble d'une enquête, de la création
+' du questionnaire à sa clôture (enchaîne les activités 1 à 4).
+' Notation du cours (UML partie 3-3, diapos 167 à 178) : couloirs,
+' nœuds de décision avec gardes [..], barres de synchronisation,
+' nœuds d'objets « Objet [état] ».
+skinparam style strictuml
+skinparam monochrome true
+skinparam ConditionEndStyle hline
+title Activité « Mener une enquête » (vue d'ensemble)
+
+|Enquêteur|
+start
+:Créer et construire le questionnaire
+(activité 1);
+|Application|
+:Questionnaire\n&#91;en construction&#93;]
+|Enquêteur|
+:Ouvrir le questionnaire aux réponses
+(activité 1);
+|Application|
+:Questionnaire\n&#91;ouvert&#93;]
+fork
+  |Participant|
+  :Remplir et soumettre le questionnaire
+  (activité 2, une fois par participant);
+  |Application|
+  :Vérifier puis enregistrer la soumission
+  (activité 3);
+  :Soumission\n&#91;enregistrée&#93;]
+fork again
+  |Enquêteur|
+  :Consulter les résultats provisoires
+  (activité 4);
+end fork
+|Enquêteur|
+:Clôturer le questionnaire
+(activité 4);
+|Application|
+:Questionnaire\n&#91;clôturé&#93;]
+|Enquêteur|
+:Consulter les résultats définitifs
+(activité 4);
+stop
+@enduml

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="ST1_model_8" name="AppQuestionnaire - etats-1-questionnaire">
+  <packagedElement xmi:type="uml:StateMachine" xmi:id="ST1_etats1questionnaire_9" name="Machine à états de la classe Questionnaire">
+    <region xmi:type="uml:Region" xmi:id="ST1_r_10" name="">
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="ST1_init_1" kind="initial"/>
+      <subvertex xmi:type="uml:State" xmi:id="ST1_EnConstruction_2" name="En construction">
+        <region xmi:type="uml:Region" xmi:id="ST1_r_11" name="">
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="ST1_init_5" kind="initial"/>
+          <subvertex xmi:type="uml:State" xmi:id="ST1_Vide_3" name="Vide">
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="ST1_AvecQuestions_4" name="Avec questions">
+          </subvertex>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_12" name="" kind="external" source="ST1_init_5" target="ST1_Vide_3">
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_13" name="ajouterQuestion(s, ...) / s.ajouter(q)" kind="external" source="ST1_Vide_3" target="ST1_AvecQuestions_4">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_14" name="ajouterQuestion(s, ...)"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_15" name="s.ajouter(q)"><body>s.ajouter(q)</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_16" name="supprimer(e) [compterQuestions() = 0]" kind="external" source="ST1_AvecQuestions_4" target="ST1_Vide_3">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_17" name="supprimer(e)"/>
+            <guard xmi:type="uml:Constraint" xmi:id="ST1_g_18"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST1_e_19"><body>compterQuestions() = 0</body></specification></guard>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_20" name="ouvrir() / refus « questionnaire vide » (S5)" kind="internal" source="ST1_Vide_3" target="ST1_Vide_3">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_21" name="ouvrir()"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_22" name="refus « questionnaire vide » (S5)"><body>refus « questionnaire vide » (S5)</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_23" name="ajouterQuestion(s, ...) / s.ajouter(q)" kind="internal" source="ST1_AvecQuestions_4" target="ST1_AvecQuestions_4">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_24" name="ajouterQuestion(s, ...)"/>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_25" name="s.ajouter(q)"><body>s.ajouter(q)</body></effect>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="ST1_t_26" name="supprimer(e) [compterQuestions() &gt; 0]" kind="internal" source="ST1_AvecQuestions_4" target="ST1_AvecQuestions_4">
+            <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_27" name="supprimer(e)"/>
+            <guard xmi:type="uml:Constraint" xmi:id="ST1_g_28"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST1_e_29"><body>compterQuestions() &gt; 0</body></specification></guard>
+          </transition>
+        </region>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="ST1_Ouvert_6" name="Ouvert">
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_30" name="etat = OUVERT ; depot.enregistrer(this)"><body>etat = OUVERT ; depot.enregistrer(this)</body></entry>
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_31" name="recevoir les soumissions des participants"><body>recevoir les soumissions des participants</body></doActivity>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="ST1_Cloture_7" name="Clôturé">
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_32" name="etat = CLOTURE"><body>etat = CLOTURE</body></entry>
+      </subvertex>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_33" name="new Questionnaire(titre, description, auteur) [titre non vide] / etat = EN_CONSTRUCTION ; racine = new Section(titre)" kind="external" source="ST1_init_1" target="ST1_EnConstruction_2">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_34" name="new Questionnaire(titre, description, auteur)"/>
+        <guard xmi:type="uml:Constraint" xmi:id="ST1_g_35"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST1_e_36"><body>titre non vide</body></specification></guard>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_37" name="etat = EN_CONSTRUCTION ; racine = new Section(titre)"><body>etat = EN_CONSTRUCTION ; racine = new Section(titre)</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_38" name="ouvrir() [compterQuestions() &gt; 0]" kind="external" source="ST1_AvecQuestions_4" target="ST1_Ouvert_6">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_39" name="ouvrir()"/>
+        <guard xmi:type="uml:Constraint" xmi:id="ST1_g_40"><specification xmi:type="uml:OpaqueExpression" xmi:id="ST1_e_41"><body>compterQuestions() &gt; 0</body></specification></guard>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_42" name="cloturer()" kind="external" source="ST1_Ouvert_6" target="ST1_Cloture_7">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_43" name="cloturer()"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_44" name="ajouterSection(parent, titre) / parent.ajouter(new Section(titre))" kind="internal" source="ST1_EnConstruction_2" target="ST1_EnConstruction_2">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_45" name="ajouterSection(parent, titre)"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_46" name="parent.ajouter(new Section(titre))"><body>parent.ajouter(new Section(titre))</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_47" name="monter(e), descendre(e) / changer l'ordre dans la section" kind="internal" source="ST1_EnConstruction_2" target="ST1_EnConstruction_2">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_48" name="monter(e), descendre(e)"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_49" name="changer l'ordre dans la section"><body>changer l'ordre dans la section</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_50" name="consulterResultats() / calculer les résultats" kind="internal" source="ST1_Ouvert_6" target="ST1_Ouvert_6">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_51" name="consulterResultats()"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_52" name="calculer les résultats"><body>calculer les résultats</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_53" name="consulterResultats() / calculer les résultats" kind="internal" source="ST1_Cloture_7" target="ST1_Cloture_7">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_54" name="consulterResultats()"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_55" name="calculer les résultats"><body>calculer les résultats</body></effect>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="ST1_t_56" name="soumettre() / refus « questionnaire clôturé »" kind="internal" source="ST1_Cloture_7" target="ST1_Cloture_7">
+        <trigger xmi:type="uml:Trigger" xmi:id="ST1_tr_57" name="soumettre()"/>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="ST1_b_58" name="refus « questionnaire clôturé »"><body>refus « questionnaire clôturé »</body></effect>
+      </transition>
+    </region>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

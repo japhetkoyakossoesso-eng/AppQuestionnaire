@@ -1,0 +1,61 @@
+@startuml etats-1-questionnaire
+' Diagramme d'états-transitions : cycle de vie d'un objet Questionnaire
+' (attribut etat de type EtatQuestionnaire, UC1 à UC8, scénarios S1 et S5).
+' Notation du cours (UML partie 2-3, diapos 99 à 121) :
+' événement [garde] / action sur les transitions,
+' entry / exit / do dans les états, état composite.
+skinparam style strictuml
+skinparam monochrome true
+skinparam nodesep 60
+skinparam ranksep 50
+hide empty description
+title Machine à états de la classe Questionnaire
+
+[*] --> EnConstruction : new Questionnaire(titre, description, auteur)\n[titre non vide] / etat = EN_CONSTRUCTION ; racine = new Section(titre)
+
+state "En construction" as EnConstruction {
+  state "Vide" as Vide
+  state "Avec questions" as AvecQuestions
+
+  [*] --> Vide
+  Vide --> AvecQuestions : ajouterQuestion(s, ...)\n/ s.ajouter(q)
+  AvecQuestions --> Vide : supprimer(e)\n[compterQuestions() = 0]
+
+  AvecQuestions : ajouterQuestion(s, ...) / s.ajouter(q)
+  AvecQuestions : supprimer(e) [compterQuestions() > 0]
+  Vide : ouvrir() / refus « questionnaire vide » (S5)
+}
+EnConstruction : ajouterSection(parent, titre) / parent.ajouter(new Section(titre))
+EnConstruction : monter(e), descendre(e) / changer l'ordre dans la section
+
+state "Ouvert" as Ouvert
+Ouvert : entry / etat = OUVERT ; depot.enregistrer(this)
+Ouvert : do / recevoir les soumissions des participants
+Ouvert : consulterResultats() / calculer les résultats
+
+state "Clôturé" as Cloture
+Cloture : entry / etat = CLOTURE
+Cloture : consulterResultats() / calculer les résultats
+Cloture : soumettre() / refus « questionnaire clôturé »
+
+AvecQuestions --> Ouvert : ouvrir()\n[compterQuestions() > 0]
+Ouvert --> Cloture : cloturer()
+
+note right of Cloture
+  Pas d'état final : un questionnaire
+  n'est jamais supprimé, ses résultats
+  restent consultables (pas de cas
+  « supprimer un questionnaire »).
+end note
+
+note left of Ouvert
+  On ne revient jamais en arrière :
+  une fois ouvert, l'arbre est figé,
+  sinon les réponses déjà reçues ne
+  correspondraient plus aux questions.
+  estModifiable() n'est vrai que dans
+  l'état « En construction ».
+  Seul l'auteur peut ouvrir, modifier
+  ou clôturer son questionnaire.
+end note
+@enduml

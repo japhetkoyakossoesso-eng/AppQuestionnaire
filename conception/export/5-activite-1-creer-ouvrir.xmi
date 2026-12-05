@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="AC1_model_69" name="AppQuestionnaire - activite-1-creer-ouvrir">
+  <packagedElement xmi:type="uml:Activity" xmi:id="AC1_activite1creerouvrir_70" name="Activité « Créer et ouvrir un questionnaire » (S1, S5)">
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC1_part_1" name="Enquêteur"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC1_part_10" name="Application"/>
+    <node xmi:type="uml:InitialNode" xmi:id="AC1_initial_2" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_CliquersurNouveauque_4" name="Cliquer sur « Nouveau questionnaire »" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC1_merge_6" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Saisirletitreetlades_8" name="Saisir le titre et la description" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Vrifierletitre_11" name="Vérifier le titre" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_13" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Crerlequestionnairev_15" name="Créer le questionnaire vide avec sa section racine" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC1_Questionnaireenconst_17" name="Questionnaire [en construction]" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC1_merge_19" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Afficherlarbreduques_21" name="Afficher l'arbre du questionnaire" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_23" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Choisirlasectionlety_25" name="Choisir la section, le type, l'intitulé et « obligatoire »" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_27" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Saisirlesproposition_29" name="Saisir les propositions" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC1_merge_31" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_33" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Afficheruneerreur_35" name="Afficher une erreur" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Crerlaquestionetlajo_37" name="Créer la question et l'ajouter en dernier dans la section" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC1_merge_39" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Choisirllmentetlacti_41" name="Choisir l'élément et l'action : ajouter une section, monter, descendre ou supprimer" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Appliquerlamodificat_43" name="Appliquer la modification dans l'arbre des sections" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC1_merge_45" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_47" name="" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_CliquersurOuvrirauxr_49" name="Cliquer sur « Ouvrir aux réponses »" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Compterlesquestionsp_51" name="Compter les questions (parcours du Composite)" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC1_decision_53" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Afficherquestionnair_55" name="Afficher « questionnaire vide »" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC1_Questionnaireenconst_57" name="Questionnaire [en construction]" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC1_final_59" name="" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Passerlequestionnair_61" name="Passer le questionnaire à l'état ouvert et l'enregistrer dans le dépôt" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC1_Questionnaireouvert_63" name="Questionnaire [ouvert]" inPartition="AC1_part_10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC1_Voirlequestionnairep_65" name="Voir le questionnaire passer à l'état « ouvert »" inPartition="AC1_part_1"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC1_final_67" name="" inPartition="AC1_part_1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_71" source="AC1_initial_2" target="AC1_CliquersurNouveauque_4"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_72" source="AC1_Saisirletitreetlades_8" target="AC1_Vrifierletitre_11"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_73" source="AC1_merge_6" target="AC1_Saisirletitreetlades_8"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_74" source="AC1_Vrifierletitre_11" target="AC1_decision_13"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_75" source="AC1_decision_13" target="AC1_merge_6">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_76"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_77"><body>titre vide</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_78" source="AC1_CliquersurNouveauque_4" target="AC1_merge_6"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_79" source="AC1_decision_13" target="AC1_Crerlequestionnairev_15">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_80"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_81"><body>titre rempli</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_82" source="AC1_Crerlequestionnairev_15" target="AC1_Questionnaireenconst_17"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_83" source="AC1_decision_27" target="AC1_Saisirlesproposition_29">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_84"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_85"><body>question à choix</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_86" source="AC1_Saisirlesproposition_29" target="AC1_merge_31"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_87" source="AC1_decision_27" target="AC1_merge_31">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_88"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_89"><body>question ouverte</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_90" source="AC1_Choisirlasectionlety_25" target="AC1_decision_27"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_91" source="AC1_decision_33" target="AC1_Afficheruneerreur_35">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_92"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_93"><body>intitulé vide ou moins de 2 propositions</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_94" source="AC1_decision_33" target="AC1_Crerlaquestionetlajo_37">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_95"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_96"><body>question correcte</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_97" source="AC1_Afficheruneerreur_35" target="AC1_merge_39"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_98" source="AC1_Crerlaquestionetlajo_37" target="AC1_merge_39"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_99" source="AC1_merge_31" target="AC1_decision_33"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_100" source="AC1_Choisirllmentetlacti_41" target="AC1_Appliquerlamodificat_43"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_101" source="AC1_decision_23" target="AC1_Choisirlasectionlety_25">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_102"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_103"><body>ajouter une question (UC4)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_104" source="AC1_decision_23" target="AC1_Choisirllmentetlacti_41">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_105"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_106"><body>autre modification (UC3, UC5, UC6)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_107" source="AC1_merge_39" target="AC1_merge_45"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_108" source="AC1_Appliquerlamodificat_43" target="AC1_merge_45"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_109" source="AC1_Afficherlarbreduques_21" target="AC1_decision_23"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_110" source="AC1_merge_19" target="AC1_Afficherlarbreduques_21"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_111" source="AC1_merge_45" target="AC1_decision_47"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_112" source="AC1_decision_47" target="AC1_merge_19">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_113"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_114"><body>continuer à modifier</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_115" source="AC1_Questionnaireenconst_17" target="AC1_merge_19"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_116" source="AC1_decision_47" target="AC1_CliquersurOuvrirauxr_49">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_117"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_118"><body>ouvrir aux réponses</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_119" source="AC1_CliquersurOuvrirauxr_49" target="AC1_Compterlesquestionsp_51"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_120" source="AC1_Afficherquestionnair_55" target="AC1_Questionnaireenconst_57"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_121" source="AC1_Questionnaireenconst_57" target="AC1_final_59"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_122" source="AC1_Passerlequestionnair_61" target="AC1_Questionnaireouvert_63"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC1_f_123" source="AC1_Questionnaireouvert_63" target="AC1_Voirlequestionnairep_65"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_124" source="AC1_Voirlequestionnairep_65" target="AC1_final_67"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_125" source="AC1_decision_53" target="AC1_Afficherquestionnair_55">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_126"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_127"><body>aucune question (S5)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_128" source="AC1_decision_53" target="AC1_Passerlequestionnair_61">
+      <guard xmi:type="uml:Constraint" xmi:id="AC1_g_129"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC1_e_130"><body>au moins une question (S1)</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC1_f_131" source="AC1_Compterlesquestionsp_51" target="AC1_decision_53"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

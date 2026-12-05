@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="AC3_model_29" name="AppQuestionnaire - activite-3-verifier-soumission">
+  <packagedElement xmi:type="uml:Activity" xmi:id="AC3_activite3verifiersou_30" name="Activité « Vérifier une soumission » : Soumission.valider()">
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC3_part_1" name="s: Soumission"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC3_part_12" name="q: Question"/>
+    <node xmi:type="uml:InitialNode" xmi:id="AC3_initial_2" name="" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_questionsquestionnai_4" name="questions = questionnaire.getQuestions() (parcours du Composite, dans l'ordre)" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC3_merge_6" name="" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC3_decision_8" name="" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_rgetReponseqnullsipa_10" name="r = getReponse(q) (null si pas de réponse)" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_verifierr_13" name="verifier(r)" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC3_decision_15" name="" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_LeverReponseInvalide_17" name="Lever ReponseInvalideException(q) « question obligatoire »" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC3_final_19" name="" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_LeverReponseInvalide_21" name="Lever ReponseInvalideException(q) « une seule réponse possible »" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC3_final_23" name="" inPartition="AC3_part_12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC3_Touteslesrponsessont_25" name="Toutes les réponses sont valides (valider() se termine normalement)" inPartition="AC3_part_1"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC3_final_27" name="" inPartition="AC3_part_1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_31" source="AC3_initial_2" target="AC3_questionsquestionnai_4"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_32" source="AC3_merge_6" target="AC3_decision_8"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_33" source="AC3_rgetReponseqnullsipa_10" target="AC3_verifierr_13"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_34" source="AC3_LeverReponseInvalide_17" target="AC3_final_19"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_35" source="AC3_LeverReponseInvalide_21" target="AC3_final_23"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_36" source="AC3_decision_15" target="AC3_LeverReponseInvalide_17">
+      <guard xmi:type="uml:Constraint" xmi:id="AC3_g_37"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC3_e_38"><body>q obligatoire et r absente ou vide</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_39" source="AC3_decision_15" target="AC3_LeverReponseInvalide_21">
+      <guard xmi:type="uml:Constraint" xmi:id="AC3_g_40"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC3_e_41"><body>q à choix unique et plus d'une proposition cochée</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_42" source="AC3_verifierr_13" target="AC3_decision_15"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_43" source="AC3_decision_8" target="AC3_rgetReponseqnullsipa_10">
+      <guard xmi:type="uml:Constraint" xmi:id="AC3_g_44"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC3_e_45"><body>il reste une question q</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_46" source="AC3_decision_15" target="AC3_merge_6">
+      <guard xmi:type="uml:Constraint" xmi:id="AC3_g_47"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC3_e_48"><body>réponse correcte</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_49" source="AC3_questionsquestionnai_4" target="AC3_merge_6"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_50" source="AC3_decision_8" target="AC3_Touteslesrponsessont_25">
+      <guard xmi:type="uml:Constraint" xmi:id="AC3_g_51"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC3_e_52"><body>plus de question</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC3_f_53" source="AC3_Touteslesrponsessont_25" target="AC3_final_27"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>

@@ -1,0 +1,45 @@
+@startuml etats-2-soumission
+' Diagramme d'états-transitions : cycle de vie d'un objet Soumission,
+' piloté par le ControleurRemplissage (UC13 à UC17, scénarios S2 et S3).
+' Les losanges sont des points de choix (UML 2, cours partie 2-3 diapo 116).
+skinparam style strictuml
+skinparam monochrome true
+skinparam nodesep 70
+skinparam ranksep 45
+hide empty description
+title Machine à états d'une Soumission (remplissage par un participant)
+
+state "En cours de remplissage" as EnCours {
+  state "Section affichée" as SectionAffichee
+  SectionAffichee : entry / vue.afficherSection(section)
+  SectionAffichee : repondre(q, choix) / ajouterReponse(new ReponseChoix(q, choix))
+  SectionAffichee : repondre(q, texte) / ajouterReponse(new ReponseTexte(q, texte))
+  [*] --> SectionAffichee : / section = première section
+  SectionAffichee --> SectionAffichee : allerSection(s)\n/ section = s
+}
+
+state c1 <<choice>>
+state "En vérification" as Verification
+Verification : do / valider()
+state c2 <<choice>>
+state "Enregistrée" as Enregistree
+Enregistree : entry / depot.enregistrerSoumission(q, this)
+Enregistree : entry / vue.afficherConfirmation()
+
+[*] -down-> EnCours : choisirQuestionnaire(q) [q.estOuvert()]\n/ s = new Soumission(q)
+EnCours -down-> c1 : soumettre()
+c1 -down-> Verification : [q.estOuvert()]
+c1 -right-> [*] : [non q.estOuvert()]\n/ vue.afficherErreur("questionnaire clôturé")
+Verification -down-> c2
+c2 -down-> Enregistree : [toutes les réponses\nsont valides] (S2)
+c2 -up-> EnCours : [ReponseInvalideException(q2)] (S3)\n/ section = section de q2 ;\nvue.afficherErreur("Q2 est obligatoire")
+EnCours -right-> [*] : fermer() / abandon :\nrien n'est enregistré
+
+note right of Enregistree
+  Une soumission enregistrée ne change
+  plus : elle est comptée dans les
+  résultats (nombre de réponses + 1).
+  Pas d'état final : elle est gardée
+  dans le dépôt.
+end note
+@enduml

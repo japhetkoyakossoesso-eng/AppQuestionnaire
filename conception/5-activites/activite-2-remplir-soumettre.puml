@@ -1,0 +1,57 @@
+@startuml activite-2-remplir-soumettre
+' Diagramme d'activités : remplir puis soumettre un questionnaire
+' (UC13 à UC17, scénarios S2 et S3). Couloirs : le participant et l'application.
+skinparam style strictuml
+skinparam monochrome true
+skinparam ConditionEndStyle hline
+title Activité « Remplir et soumettre un questionnaire » (S2, S3)
+
+|Participant|
+|Application|
+start
+:Afficher la liste des
+questionnaires ouverts;
+|Participant|
+:Choisir un questionnaire;
+|Application|
+:Créer une soumission vide;
+:Soumission\n&#91;en cours&#93;]
+repeat
+  repeat
+    :Afficher la section choisie
+    (au début la première ; après une erreur,
+    celle de la question fautive, avec un message).
+    Les réponses déjà données restent affichées;
+    |Participant|
+    :Répondre aux questions de la section
+    (cocher ou écrire un texte);
+    |Application|
+    :Ranger chaque réponse dans la soumission
+    (une nouvelle réponse remplace l'ancienne);
+    |Participant|
+  repeat while () is ([aller à la section\nsuivante ou précédente])
+  ->[soumettre];
+  :Cliquer sur « Soumettre »;
+  |Application|
+  if () then ([questionnaire clôturé entre-temps])
+    :Afficher « questionnaire clôturé »;
+    stop
+  else ([questionnaire ouvert])
+  endif
+  :Vérifier les réponses
+  (activité 3);
+repeat while () is ([une réponse invalide] (S3))
+->[tout est valide] (S2);
+:Enregistrer la soumission dans le dépôt;
+:Soumission\n&#91;enregistrée&#93;]
+:Afficher une confirmation;
+|Participant|
+:Lire la confirmation;
+stop
+
+floating note right
+  À tout moment, le participant peut
+  fermer la fenêtre sans soumettre :
+  rien n'est enregistré.
+end note
+@enduml

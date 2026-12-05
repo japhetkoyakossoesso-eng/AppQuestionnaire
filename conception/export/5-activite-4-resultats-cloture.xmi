@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110701">
+<xmi:Documentation exporter="AppQuestionnaire" exporterVersion="1.0"/>
+<uml:Model xmi:id="AC4_model_61" name="AppQuestionnaire - activite-4-resultats-cloture">
+  <packagedElement xmi:type="uml:Activity" xmi:id="AC4_activite4resultatscl_62" name="Activité « Consulter les résultats et clôturer » (S4)">
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC4_part_1" name="Enquêteur"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="AC4_part_6" name="Application"/>
+    <node xmi:type="uml:InitialNode" xmi:id="AC4_initial_2" name="" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Choisirundesesquesti_4" name="Choisir un de ses questionnaires et cliquer sur « Résultats »" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC4_decision_7" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Afficherpasencoreouv_9" name="Afficher « pas encore ouvert »" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC4_final_11" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Rcuprerlessoumission_13" name="Récupérer les soumissions du questionnaire dans le dépôt" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:ForkNode" xmi:id="AC4_fork_15" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Compterlessoumission_17" name="Compter les soumissions (nombre de réponses, UC10)" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Pourchaquequestionco_19" name="Pour chaque question, compter les sélections par proposition ou recopier les textes" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:JoinNode" xmi:id="AC4_join_21" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC4_ResultatsQuestionnai_23" name="ResultatsQuestionnaire [calculés]" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Afficherlenombrederp_25" name="Afficher le nombre de réponses et la liste des questions" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC4_merge_27" name="" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Slectionnerunequesti_29" name="Sélectionner une question" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC4_decision_31" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Afficherlenombredesl_33" name="Afficher le nombre de sélections de chaque proposition (UC11)" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Affichertouteslesrpo_35" name="Afficher toutes les réponses écrites (UC12)" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC4_merge_37" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC4_decision_39" name="" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC4_decision_41" name="" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_CliquersurClturer_43" name="Cliquer sur « Clôturer »" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Demanderuneconfirmat_45" name="Demander une confirmation" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="AC4_decision_47" name="" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Passerlequestionnair_49" name="Passer le questionnaire à l'état clôturé et l'enregistrer dans le dépôt" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:CentralBufferNode" xmi:id="AC4_Questionnairecltur_51" name="Questionnaire [clôturé]" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC4_merge_53" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:MergeNode" xmi:id="AC4_merge_55" name="" inPartition="AC4_part_6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="AC4_Fermerlcrandesrsulta_57" name="Fermer l'écran des résultats" inPartition="AC4_part_1"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="AC4_final_59" name="" inPartition="AC4_part_1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_63" source="AC4_initial_2" target="AC4_Choisirundesesquesti_4"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_64" source="AC4_Afficherpasencoreouv_9" target="AC4_final_11"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_65" source="AC4_decision_7" target="AC4_Afficherpasencoreouv_9">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_66"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_67"><body>en construction</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_68" source="AC4_Choisirundesesquesti_4" target="AC4_decision_7"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_69" source="AC4_decision_7" target="AC4_Rcuprerlessoumission_13">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_70"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_71"><body>ouvert ou clôturé</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_72" source="AC4_fork_15" target="AC4_Compterlessoumission_17"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_73" source="AC4_fork_15" target="AC4_Pourchaquequestionco_19"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_74" source="AC4_Compterlessoumission_17" target="AC4_join_21"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_75" source="AC4_Pourchaquequestionco_19" target="AC4_join_21"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_76" source="AC4_Rcuprerlessoumission_13" target="AC4_fork_15"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC4_f_77" source="AC4_join_21" target="AC4_ResultatsQuestionnai_23"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC4_f_78" source="AC4_ResultatsQuestionnai_23" target="AC4_Afficherlenombrederp_25"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_79" source="AC4_decision_31" target="AC4_Afficherlenombredesl_33">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_80"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_81"><body>question à choix</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_82" source="AC4_decision_31" target="AC4_Affichertouteslesrpo_35">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_83"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_84"><body>question ouverte</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_85" source="AC4_Afficherlenombredesl_33" target="AC4_merge_37"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_86" source="AC4_Affichertouteslesrpo_35" target="AC4_merge_37"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_87" source="AC4_Slectionnerunequesti_29" target="AC4_decision_31"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_88" source="AC4_merge_27" target="AC4_Slectionnerunequesti_29"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_89" source="AC4_merge_37" target="AC4_decision_39"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_90" source="AC4_decision_39" target="AC4_merge_27">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_91"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_92"><body>voir une autre question</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_93" source="AC4_Afficherlenombrederp_25" target="AC4_merge_27"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_94" source="AC4_CliquersurClturer_43" target="AC4_Demanderuneconfirmat_45"/>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC4_f_95" source="AC4_Passerlequestionnair_49" target="AC4_Questionnairecltur_51"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_96" source="AC4_decision_47" target="AC4_Passerlequestionnair_49">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_97"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_98"><body>confirme</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ObjectFlow" xmi:id="AC4_f_99" source="AC4_Questionnairecltur_51" target="AC4_merge_53"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_100" source="AC4_decision_47" target="AC4_merge_53">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_101"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_102"><body>annule</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_103" source="AC4_Demanderuneconfirmat_45" target="AC4_decision_47"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_104" source="AC4_decision_41" target="AC4_CliquersurClturer_43">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_105"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_106"><body>questionnaire ouvert et l'enquêteur veut clôturer</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_107" source="AC4_merge_53" target="AC4_merge_55"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_108" source="AC4_decision_41" target="AC4_merge_55">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_109"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_110"><body>sinon</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_111" source="AC4_decision_39" target="AC4_decision_41">
+      <guard xmi:type="uml:Constraint" xmi:id="AC4_g_112"><specification xmi:type="uml:OpaqueExpression" xmi:id="AC4_e_113"><body>fini</body></specification></guard>
+    </edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_114" source="AC4_merge_55" target="AC4_Fermerlcrandesrsulta_57"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="AC4_f_115" source="AC4_Fermerlcrandesrsulta_57" target="AC4_final_59"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>
