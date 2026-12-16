@@ -1,9 +1,11 @@
 package fr.ut2j.questionnaire.modele.utilisateur;
 
 /**
- * Crée et gère ses questionnaires, consulte les résultats.
+ * Crée ses questionnaires, les ouvre, regarde les résultats et les clôture.
  */
 public class Enqueteur extends Utilisateur {
 
-    // TODO : à compléter après le diagramme de classes
+    public Enqueteur(String nom) {
+        super(nom);
+    }
 }

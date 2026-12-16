@@ -1,9 +1,12 @@
 package fr.ut2j.questionnaire.modele.utilisateur;
 
 /**
- * Remplit et soumet un questionnaire ouvert.
+ * Remplit et soumet un questionnaire ouvert. Ses réponses restent anonymes :
+ * la soumission ne garde pas de lien vers lui.
  */
 public class Participant extends Utilisateur {
 
-    // TODO : à compléter après le diagramme de classes
+    public Participant(String nom) {
+        super(nom);
+    }
 }
