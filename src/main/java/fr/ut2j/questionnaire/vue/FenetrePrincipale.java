@@ -1,9 +1,146 @@
 package fr.ut2j.questionnaire.vue;
 
-/**
- * Fenêtre Swing principale : accueil et navigation entre les vues.
- */
-public class FenetrePrincipale extends javax.swing.JFrame {
+import java.awt.BorderLayout;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 
-    // TODO : à compléter après le diagramme de classes
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextField;
+
+import fr.ut2j.questionnaire.controleur.ControleurEdition;
+import fr.ut2j.questionnaire.controleur.ControleurRemplissage;
+import fr.ut2j.questionnaire.controleur.ControleurResultats;
+
+/**
+ * La fenêtre de l'application. Elle crée les trois vues et affiche celle dont
+ * on a besoin.
+ *
+ * Au lancement, on arrive sur l'accueil : on choisit son profil et on tape son
+ * nom (il n'y a pas de mot de passe, cf. les cas d'utilisation). L'enquêteur a
+ * ensuite deux onglets, « Mes questionnaires » et « Résultats » ; le
+ * participant arrive directement sur l'écran de remplissage. Le menu permet de
+ * changer de profil, ce qui est pratique pour tester les deux rôles sans
+ * relancer le programme.
+ */
+public class FenetrePrincipale extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private ControleurEdition controleurEdition;
+    private ControleurRemplissage controleurRemplissage;
+    private ControleurResultats controleurResultats;
+
+    private VueEditionQuestionnaire vueEdition;
+    private VueRemplissage vueRemplissage;
+    private VueResultats vueResultats;
+    private JTabbedPane ongletsEnqueteur = new JTabbedPane();
+
+    public FenetrePrincipale(ControleurEdition ce, ControleurRemplissage cr, ControleurResultats cres) {
+        super("AppQuestionnaire");
+        this.controleurEdition = ce;
+        this.controleurRemplissage = cr;
+        this.controleurResultats = cres;
+
+        vueEdition = new VueEditionQuestionnaire(ce);
+        vueRemplissage = new VueRemplissage(cr);
+        vueResultats = new VueResultats(cres);
+
+        ongletsEnqueteur.addTab("Mes questionnaires", vueEdition);
+        ongletsEnqueteur.addTab("Résultats", vueResultats);
+        // en arrivant sur l'onglet Résultats, on recharge la liste (un questionnaire a pu être ouvert entre-temps)
+        ongletsEnqueteur.addChangeListener(e -> {
+            if (ongletsEnqueteur.getSelectedComponent() == vueResultats) {
+                controleurResultats.consulterQuestionnaires();
+            }
+        });
+
+        JMenuBar barre = new JMenuBar();
+        JMenu menu = new JMenu("Fichier");
+        JMenuItem changer = new JMenuItem("Changer de profil");
+        changer.addActionListener(e -> afficherAccueil());
+        JMenuItem quitter = new JMenuItem("Quitter");
+        quitter.addActionListener(e -> dispose());
+        menu.add(changer);
+        menu.add(quitter);
+        barre.add(menu);
+        setJMenuBar(barre);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1000, 650);
+        setLocationRelativeTo(null);
+        afficherAccueil();
+    }
+
+    public VueEditionQuestionnaire getVueEdition() {
+        return vueEdition;
+    }
+
+    public VueRemplissage getVueRemplissage() {
+        return vueRemplissage;
+    }
+
+    public VueResultats getVueResultats() {
+        return vueResultats;
+    }
+
+    /** Remplace le contenu de la fenêtre par le panneau p. */
+    public void afficherVue(JPanel p) {
+        setContentPane(p);
+        revalidate();
+        repaint();
+    }
+
+    private void afficherAccueil() {
+        JPanel accueil = new JPanel(new GridBagLayout());
+        JPanel formulaire = new JPanel(new GridLayout(0, 1, 5, 5));
+        formulaire.setBorder(BorderFactory.createTitledBorder("Bienvenue"));
+
+        JRadioButton enqueteur = new JRadioButton("Je suis enquêteur (je crée des questionnaires)", true);
+        JRadioButton participant = new JRadioButton("Je suis participant (je réponds)");
+        ButtonGroup g = new ButtonGroup();
+        g.add(enqueteur);
+        g.add(participant);
+        JTextField nom = new JTextField(20);
+        JButton entrer = new JButton("Entrer");
+
+        formulaire.add(enqueteur);
+        formulaire.add(participant);
+        formulaire.add(new JLabel("Votre nom :"));
+        formulaire.add(nom);
+        formulaire.add(entrer);
+        accueil.add(formulaire);
+
+        entrer.addActionListener(e -> choisirProfil(enqueteur.isSelected(), nom.getText().trim()));
+        nom.addActionListener(e -> choisirProfil(enqueteur.isSelected(), nom.getText().trim()));
+        afficherVue(accueil);
+    }
+
+    private void choisirProfil(boolean estEnqueteur, String nom) {
+        if (nom.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Tapez votre nom pour continuer");
+            return;
+        }
+        if (estEnqueteur) {
+            JPanel p = new JPanel(new BorderLayout());
+            p.add(ongletsEnqueteur, BorderLayout.CENTER);
+            ongletsEnqueteur.setSelectedComponent(vueEdition);
+            afficherVue(p);
+            setTitle("AppQuestionnaire - enquêteur : " + nom);
+            controleurEdition.connecter(nom);
+        } else {
+            afficherVue(vueRemplissage);
+            setTitle("AppQuestionnaire - participant : " + nom);
+            controleurRemplissage.connecter(nom);
+        }
+    }
 }

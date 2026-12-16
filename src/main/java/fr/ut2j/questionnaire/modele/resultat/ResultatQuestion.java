@@ -1,10 +1,21 @@
 package fr.ut2j.questionnaire.modele.resultat;
 
+import fr.ut2j.questionnaire.modele.questionnaire.Question;
+
 /**
- * Résultat d'une question : classe mère de ResultatQuestionChoix et ResultatQuestionOuverte,
- * pour que ResultatsQuestionnaire puisse renvoyer l'un ou l'autre.
+ * Le résultat d'une question. Classe mère de ResultatQuestionChoix et de
+ * ResultatQuestionOuverte : comme ça, ResultatsQuestionnaire peut renvoyer
+ * l'un ou l'autre avec getResultat(q) sans que l'appelant ait à connaître le type.
  */
 public abstract class ResultatQuestion {
 
-    // TODO : à compléter à l'étape 5 (voir classes-3-resultats)
+    private Question question;
+
+    public ResultatQuestion(Question q) {
+        this.question = q;
+    }
+
+    public Question getQuestion() {
+        return question;
+    }
 }
