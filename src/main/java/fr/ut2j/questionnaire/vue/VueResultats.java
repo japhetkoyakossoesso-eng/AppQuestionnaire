@@ -6,13 +6,15 @@ import java.awt.GridLayout;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 
@@ -45,41 +47,52 @@ public class VueResultats extends JPanel {
     private JLabel resume = new JLabel("Choisissez un questionnaire ouvert ou clôturé");
     private DefaultListModel<Question> modeleQuestions = new DefaultListModel<>();
     private JList<Question> listeQuestions = new JList<>(modeleQuestions);
-    private JTextArea detail = new JTextArea();
-    private JButton boutonCloturer = new JButton("Clôturer le questionnaire");
+    private Style.Pastille reponses = new Style.Pastille(); // le nombre de réponses, bien visible
+    private JLabel etat = new JLabel();
+    private JPanel detail = new JPanel();
+    private JButton boutonCloturer = new Style.Bouton("Clôturer le questionnaire", Style.ROUGE, false);
 
     public VueResultats(ControleurResultats c) {
         this.controleur = c;
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setLayout(new BorderLayout(20, 14));
+        setBackground(Style.FOND);
+        setBorder(BorderFactory.createEmptyBorder(18, 20, 14, 20));
 
-        JPanel gauche = new JPanel(new BorderLayout(5, 5));
-        gauche.add(new JLabel("Questionnaires"), BorderLayout.NORTH);
         liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         liste.setCellRenderer(new VueEditionQuestionnaire.RenduQuestionnaire());
-        gauche.add(new JScrollPane(liste), BorderLayout.CENTER);
-        gauche.setPreferredSize(new java.awt.Dimension(240, 0));
+        JPanel gauche = Style.bloc("Questionnaires", liste);
+        gauche.setPreferredSize(new java.awt.Dimension(290, 0));
         add(gauche, BorderLayout.WEST);
 
-        JPanel centre = new JPanel(new BorderLayout(5, 5));
-        resume.setFont(resume.getFont().deriveFont(16f));
-        centre.add(resume, BorderLayout.NORTH);
-        JPanel milieu = new JPanel(new GridLayout(1, 2, 10, 0));
+        JPanel centre = new JPanel(new BorderLayout(0, 14));
+        centre.setOpaque(false);
+        JPanel haut = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        haut.setOpaque(false);
+        haut.add(Style.titre(resume));
+        haut.add(Box.createHorizontalStrut(12));
+        haut.add(reponses);
+        haut.add(Box.createHorizontalStrut(8));
+        haut.add(etat);
+        centre.add(haut, BorderLayout.NORTH);
+        JPanel milieu = new JPanel(new GridLayout(1, 2, 20, 0));
+        milieu.setOpaque(false);
         listeQuestions.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        JScrollPane spQuestions = new JScrollPane(listeQuestions);
-        spQuestions.setBorder(BorderFactory.createTitledBorder("Questions"));
-        milieu.add(spQuestions);
-        detail.setEditable(false);
-        detail.setLineWrap(true);
-        detail.setWrapStyleWord(true);
-        detail.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 13));
-        JScrollPane spDetail = new JScrollPane(detail);
-        spDetail.setBorder(BorderFactory.createTitledBorder("Détail"));
-        milieu.add(spDetail);
+        listeQuestions.setFixedCellHeight(34);
+        listeQuestions.setSelectionBackground(Style.BLEU_CLAIR);
+        listeQuestions.setSelectionForeground(Style.TEXTE);
+        milieu.add(Style.bloc("Questions", listeQuestions));
+        detail.setLayout(new BoxLayout(detail, BoxLayout.Y_AXIS));
+        detail.setOpaque(false);
+        // en haut d'un BorderLayout, pour que les barres ne s'étirent pas en hauteur
+        JPanel enHaut = new JPanel(new BorderLayout());
+        enHaut.setBackground(Style.CARTE);
+        enHaut.add(detail, BorderLayout.NORTH);
+        milieu.add(Style.bloc("Détail", enHaut));
         centre.add(milieu, BorderLayout.CENTER);
         add(centre, BorderLayout.CENTER);
 
         JPanel bas = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        bas.setOpaque(false);
         bas.add(boutonCloturer);
         add(bas, BorderLayout.SOUTH);
         boutonCloturer.setEnabled(false);
@@ -114,43 +127,81 @@ public class VueResultats extends JPanel {
         this.nombreReponses = nb;
         this.resultats = res;
         this.questionnaire = res.getQuestionnaire();
-        resume.setText(questionnaire.getTitre() + " : " + nb + (nb > 1 ? " réponses reçues" : " réponse reçue")
-                + "  (" + VueEditionQuestionnaire.libelleEtat(questionnaire) + ")");
+        resume.setText(questionnaire.getTitre());
+        // en bleu dès qu'on a reçu quelque chose, en gris sinon
+        reponses.montrer(nb + (nb > 1 ? " réponses reçues" : " réponse reçue"),
+                nb > 0 ? Style.BLEU : Style.TEXTE_DISCRET);
+        etat.setText("(" + VueEditionQuestionnaire.libelleEtat(questionnaire) + ")");
+        etat.setForeground(Style.couleurEtat(questionnaire));
+        Question choisie = listeQuestions.getSelectedValue();
         modeleQuestions.clear();
         for (ResultatQuestion r : res.getResultats()) {
             modeleQuestions.addElement(r.getQuestion());
         }
-        detail.setText("Cliquez sur une question pour voir le détail.");
+        viderDetail("Cliquez sur une question pour voir le détail.");
         boutonCloturer.setEnabled(questionnaire.estOuvert());
         liste.repaint(); // l'état a pu changer après une clôture
+        // après une clôture, on réaffiche la question qu'on était en train de regarder
+        if (choisie != null && modeleQuestions.contains(choisie)) {
+            listeQuestions.setSelectedValue(choisie, true);
+        }
     }
 
     /**
-     * Le détail d'une question. Pour une question à choix, on fait une petite
-     * barre en texte, ça suffit pour voir d'un coup d'œil ce qui ressort.
+     * Le détail d'une question. Pour une question à choix, on dessine une
+     * barre par proposition, pour voir d'un coup d'œil ce qui ressort.
      */
     public void afficherDetail(ResultatQuestion r) {
-        StringBuilder sb = new StringBuilder(r.getQuestion().getLibelle()).append("\n\n");
+        viderDetail(r.getQuestion().getLibelle());
         if (r instanceof ResultatQuestionChoix) {
             ResultatQuestionChoix rc = (ResultatQuestionChoix) r;
             for (Proposition p : ((QuestionChoix) r.getQuestion()).getPropositions()) {
                 int n = rc.getNombreSelections(p);
                 int pourcent = (nombreReponses == 0) ? 0 : Math.round(100f * n / nombreReponses);
-                // un # pour 10 %, ça tient dans la largeur de la zone
-                sb.append(String.format("%-18s %3d (%3d %%) %s%n", p.getLibelle(), n, pourcent,
-                        "#".repeat(pourcent / 10)));
+                JPanel ligne = new JPanel(new BorderLayout(0, 5));
+                ligne.setOpaque(false);
+                ligne.setBorder(BorderFactory.createEmptyBorder(8, 0, 8, 0));
+                ligne.add(new JLabel(p.getLibelle()), BorderLayout.WEST);
+                ligne.add(new JLabel(n + " (" + pourcent + " %)"), BorderLayout.EAST);
+                ligne.add(new Style.Barre(pourcent), BorderLayout.SOUTH);
+                ajouterAuDetail(ligne);
             }
         } else if (r instanceof ResultatQuestionOuverte) {
             List<String> l = ((ResultatQuestionOuverte) r).getTextes();
             if (l.isEmpty()) {
-                sb.append("(aucune réponse pour l'instant)");
+                ajouterAuDetail(new JLabel("(aucune réponse pour l'instant)"));
             }
             for (String t : l) {
-                sb.append("- ").append(t).append("\n");
+                JTextArea texte = new JTextArea(t);
+                texte.setEditable(false);
+                texte.setLineWrap(true);
+                texte.setWrapStyleWord(true);
+                texte.setBackground(Style.FOND);
+                texte.setForeground(Style.TEXTE);
+                texte.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
+                ajouterAuDetail(texte);
+                detail.add(Box.createVerticalStrut(8));
             }
         }
-        detail.setText(sb.toString());
-        detail.setCaretPosition(0);
+        detail.revalidate();
+        detail.repaint();
+    }
+
+    // vide la zone de détail et y met juste un titre
+    private void viderDetail(String titre) {
+        detail.removeAll();
+        JLabel l = new JLabel(titre);
+        l.setFont(l.getFont().deriveFont(java.awt.Font.BOLD, 15f));
+        l.setForeground(Style.TEXTE);
+        ajouterAuDetail(l);
+        detail.add(Box.createVerticalStrut(10));
+        detail.revalidate();
+        detail.repaint();
+    }
+
+    private void ajouterAuDetail(JComponent c) {
+        c.setAlignmentX(LEFT_ALIGNMENT);
+        detail.add(c);
     }
 
     public void afficherErreur(String message) {

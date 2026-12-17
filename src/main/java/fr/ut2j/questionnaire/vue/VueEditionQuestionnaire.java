@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -54,42 +55,49 @@ public class VueEditionQuestionnaire extends JPanel {
     private DefaultListModel<Questionnaire> modeleListe = new DefaultListModel<>();
     private JList<Questionnaire> liste = new JList<>(modeleListe);
     private JLabel titre = new JLabel("Choisissez ou créez un questionnaire");
+    private JLabel etat = new JLabel();
     private JTree arbre = new JTree(new DefaultMutableTreeNode());
 
-    private JButton boutonNouveau = new JButton("Nouveau questionnaire");
-    private JButton boutonSection = new JButton("Ajouter une section");
-    private JButton boutonQuestion = new JButton("Ajouter une question");
-    private JButton boutonMonter = new JButton("Monter");
-    private JButton boutonDescendre = new JButton("Descendre");
-    private JButton boutonSupprimer = new JButton("Supprimer");
-    private JButton boutonOuvrir = new JButton("Ouvrir aux participants");
+    private JButton boutonNouveau = new Style.Bouton("Nouveau questionnaire", Style.TEXTE, false);
+    private JButton boutonSection = new Style.Bouton("Ajouter une section", Style.TEXTE, false);
+    private JButton boutonQuestion = new Style.Bouton("Ajouter une question", Style.TEXTE, false);
+    private JButton boutonMonter = new Style.Bouton("Monter", Style.TEXTE, false);
+    private JButton boutonDescendre = new Style.Bouton("Descendre", Style.TEXTE, false);
+    private JButton boutonSupprimer = new Style.Bouton("Supprimer", Style.TEXTE, false);
+    private JButton boutonOuvrir = new Style.Bouton("Ouvrir aux participants", Style.BLEU, true);
 
     public VueEditionQuestionnaire(ControleurEdition c) {
         this.controleur = c;
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setLayout(new BorderLayout(20, 14));
+        setBackground(Style.FOND);
+        setBorder(BorderFactory.createEmptyBorder(18, 20, 14, 20));
 
         // --- à gauche : mes questionnaires ---
-        JPanel gauche = new JPanel(new BorderLayout(5, 5));
-        gauche.add(new JLabel("Mes questionnaires"), BorderLayout.NORTH);
         liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         liste.setCellRenderer(new RenduQuestionnaire());
-        gauche.add(new JScrollPane(liste), BorderLayout.CENTER);
+        JPanel gauche = Style.bloc("Mes questionnaires", liste);
         gauche.add(boutonNouveau, BorderLayout.SOUTH);
-        gauche.setPreferredSize(new java.awt.Dimension(240, 0));
+        gauche.setPreferredSize(new java.awt.Dimension(290, 0));
         add(gauche, BorderLayout.WEST);
 
         // --- au centre : l'arbre ---
-        JPanel centre = new JPanel(new BorderLayout(5, 5));
-        titre.setFont(titre.getFont().deriveFont(16f));
-        centre.add(titre, BorderLayout.NORTH);
+        JPanel centre = new JPanel(new BorderLayout(0, 8));
+        centre.setOpaque(false);
+        JPanel haut = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        haut.setOpaque(false);
+        haut.add(Style.titre(titre));
+        haut.add(Box.createHorizontalStrut(12));
+        haut.add(etat);
+        centre.add(haut, BorderLayout.NORTH);
         arbre.setCellRenderer(new RenduElement());
         arbre.setRootVisible(true);
-        centre.add(new JScrollPane(arbre), BorderLayout.CENTER);
+        arbre.setRowHeight(28);
+        centre.add(Style.carteDefilante(arbre), BorderLayout.CENTER);
         add(centre, BorderLayout.CENTER);
 
         // --- en bas : les boutons d'édition ---
         JPanel boutons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        boutons.setOpaque(false);
         boutons.add(boutonSection);
         boutons.add(boutonQuestion);
         boutons.add(boutonMonter);
@@ -124,12 +132,13 @@ public class VueEditionQuestionnaire extends JPanel {
         for (Questionnaire q : questionnaires) {
             modeleListe.addElement(q);
         }
-        if (questionnaires.isEmpty()) {
-            questionnaire = null;
-            titre.setText("Vous n'avez pas encore de questionnaire, créez-en un");
-            arbre.setModel(new DefaultTreeModel(new DefaultMutableTreeNode()));
-            activerBoutons(false);
-        }
+        // rien n'est choisi pour l'instant, on ne laisse pas l'ancien questionnaire à l'écran
+        questionnaire = null;
+        titre.setText(questionnaires.isEmpty() ? "Vous n'avez pas encore de questionnaire, créez-en un"
+                : "Choisissez ou créez un questionnaire");
+        etat.setVisible(false);
+        arbre.setModel(new DefaultTreeModel(new DefaultMutableTreeNode()));
+        activerBoutons(false);
     }
 
     /** Après la création, le choix ou l'ouverture d'un questionnaire (SD 2). */
@@ -137,7 +146,10 @@ public class VueEditionQuestionnaire extends JPanel {
         questionnaire = q;
         liste.setSelectedValue(q, true);
         liste.repaint();
-        titre.setText(q.getTitre() + "  (" + libelleEtat(q) + ")");
+        titre.setText(q.getTitre());
+        etat.setText("(" + libelleEtat(q) + ")");
+        etat.setForeground(Style.couleurEtat(q));
+        etat.setVisible(true);
         afficherArbre(q.getRacine());
         activerBoutons(q.estModifiable());
     }
@@ -154,12 +166,15 @@ public class VueEditionQuestionnaire extends JPanel {
     // ===================== l'arbre =====================
 
     private void afficherArbre(Section racine) {
+        // on garde la sélection : on peut ajouter plusieurs questions de suite dans la même section
+        ElementQuestionnaire selection = elementSelectionne();
         DefaultMutableTreeNode noeud = construireNoeud(racine);
         arbre.setModel(new DefaultTreeModel(noeud));
         // on déplie tout, sinon l'enquêteur ne voit pas ce qu'il vient d'ajouter
         for (int i = 0; i < arbre.getRowCount(); i++) {
             arbre.expandRow(i);
         }
+        reselectionner(selection);
     }
 
     // on recopie le Composite dans des nœuds Swing, récursivement
@@ -260,15 +275,11 @@ public class VueEditionQuestionnaire extends JPanel {
     }
 
     private void cliquerMonter() {
-        ElementQuestionnaire e = elementSelectionne();
-        controleur.monter(e);
-        reselectionner(e);
+        controleur.monter(elementSelectionne());
     }
 
     private void cliquerDescendre() {
-        ElementQuestionnaire e = elementSelectionne();
-        controleur.descendre(e);
-        reselectionner(e);
+        controleur.descendre(elementSelectionne());
     }
 
     private void cliquerSupprimer() {
@@ -293,11 +304,11 @@ public class VueEditionQuestionnaire extends JPanel {
         }
     }
 
-    // après monter/descendre, on garde la sélection pour pouvoir cliquer plusieurs fois
+    // resélectionne e dans l'arbre qu'on vient de redessiner, s'il y est toujours
     private void reselectionner(ElementQuestionnaire e) {
         for (int i = 0; i < arbre.getRowCount(); i++) {
             DefaultMutableTreeNode n = (DefaultMutableTreeNode) arbre.getPathForRow(i).getLastPathComponent();
-            if (n.getUserObject() == e) {
+            if (e != null && n.getUserObject() == e) {
                 arbre.setSelectionRow(i);
                 return;
             }
@@ -323,7 +334,7 @@ public class VueEditionQuestionnaire extends JPanel {
 
     // ===================== petits rendus pour que ce soit lisible =====================
 
-    /** Dans la liste : le titre suivi de l'état. */
+    /** Dans la liste : le titre suivi de l'état, en couleur. */
     static class RenduQuestionnaire extends javax.swing.DefaultListCellRenderer {
         private static final long serialVersionUID = 1L;
 
@@ -331,8 +342,12 @@ public class VueEditionQuestionnaire extends JPanel {
         public Component getListCellRendererComponent(JList<?> list, Object value, int index,
                 boolean isSelected, boolean cellHasFocus) {
             Questionnaire q = (Questionnaire) value;
-            return super.getListCellRendererComponent(list, q.getTitre() + " (" + libelleEtat(q) + ")",
+            super.getListCellRendererComponent(list, q.getTitre() + " (" + libelleEtat(q) + ")",
                     index, isSelected, cellHasFocus);
+            setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+            setBackground(isSelected ? Style.BLEU_CLAIR : Style.CARTE);
+            setForeground(Style.couleurEtat(q));
+            return this;
         }
     }
 
@@ -340,17 +355,29 @@ public class VueEditionQuestionnaire extends JPanel {
     static class RenduElement extends DefaultTreeCellRenderer {
         private static final long serialVersionUID = 1L;
 
+        RenduElement() {
+            setTextSelectionColor(Style.TEXTE);
+            setTextNonSelectionColor(Style.TEXTE);
+            setBackgroundSelectionColor(Style.BLEU_CLAIR);
+            setBackgroundNonSelectionColor(Style.CARTE);
+            setBorderSelectionColor(Style.BLEU);
+        }
+
         @Override
         public Component getTreeCellRendererComponent(JTree tree, Object value, boolean sel, boolean expanded,
                 boolean leaf, int row, boolean hasFocus) {
             super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, hasFocus);
             Object o = ((DefaultMutableTreeNode) value).getUserObject();
+            if (o == null) {
+                setIcon(null); // pas de questionnaire choisi, l'arbre est vide
+            }
             if (o instanceof Question) {
                 Question q = (Question) o;
                 String type = (q instanceof QuestionChoixUnique) ? "[choix unique] "
                         : (q instanceof QuestionChoixMultiple) ? "[choix multiple] " : "[ouverte] ";
                 setText(type + q.getLibelle() + (q.estObligatoire() ? " *" : ""));
             } else if (o instanceof Section) {
+                setIcon(getOpenIcon()); // sinon une section encore vide a l'icône d'un fichier
                 setText("§ " + ((Section) o).getLibelle());
             }
             return this;

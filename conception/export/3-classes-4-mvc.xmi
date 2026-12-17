@@ -43,6 +43,7 @@
                         <UML:Operation name="afficherSection(s : Section) : void" visibility="public" xmi.id="att51"/>
                         <UML:Operation name="afficherErreur(message : String) : void" visibility="public" xmi.id="att52"/>
                         <UML:Operation name="afficherConfirmation() : void" visibility="public" xmi.id="att53"/>
+                        <UML:Operation name="vider() : void" visibility="public" xmi.id="att201"/>
                         <UML:Operation name="choisir(q : Questionnaire) : void" visibility="private" xmi.id="att54"/>
                         <UML:Operation name="cocher(q : QuestionChoix, p : Proposition) : void" visibility="private" xmi.id="att55"/>
                         <UML:Operation name="saisir(q : QuestionOuverte, texte : String) : void" visibility="private" xmi.id="att56"/>
@@ -105,6 +106,7 @@
                     <UML:Classifier.feature>
                         <UML:Operation name="ControleurResultats(depot : DepotQuestionnaires)" visibility="public" xmi.id="att91"/>
                         <UML:Operation name="setVue(v : VueResultats) : void" visibility="public" xmi.id="att92"/>
+                        <UML:Operation name="consulterQuestionnaires() : void" visibility="public" xmi.id="att202"/>
                         <UML:Operation name="consulterResultats(q : Questionnaire) : void" visibility="public" xmi.id="att93"/>
                         <UML:Operation name="voirDetail(q : Question) : void" visibility="public" xmi.id="att94"/>
                         <UML:Operation name="cloturerQuestionnaire(q : Questionnaire) : void" visibility="public" xmi.id="att95"/>

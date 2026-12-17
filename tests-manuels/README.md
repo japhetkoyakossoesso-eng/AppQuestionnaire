@@ -7,7 +7,7 @@ Les tests JUnit vérifient le modèle et les contrôleurs, mais pas les fenêtre
 - Dans VS Code : ouvrir `src/main/java/fr/ut2j/questionnaire/Main.java` et cliquer sur « Run » au-dessus de `main`.
 - Ou dans un terminal, à la racine du projet : `mvn compile` puis `java -cp target/classes fr.ut2j.questionnaire.Main`.
 
-Attention, tout est gardé en mémoire : si on ferme la fenêtre, on perd les questionnaires. Pour passer d'enquêteur à participant sans relancer, on utilise le menu Fichier > Changer de profil.
+Attention, tout est gardé en mémoire : si on ferme la fenêtre, on perd les questionnaires. Pour passer d'enquêteur à participant sans relancer, on utilise le bouton « Changer de profil » en haut à droite (ou le menu Fichier).
 
 ## Les tests
 
@@ -28,9 +28,9 @@ Attention, tout est gardé en mémoire : si on ferme la fenêtre, on perd les qu
 
 ## Bilan
 
-Les 12 tests ont donné le résultat attendu du premier coup, nous n'avons donc rien eu à corriger dans le code. T9 a été fait pendant le remplissage de Léa (T7).
+Nous avons passé les 12 tests deux fois : une première fois, puis une deuxième après avoir repris l'apparence des fenêtres. Les 12 ont donné le résultat attendu. Les captures sont celles du deuxième passage. T9 se fait pendant le remplissage de Léa, donc avant la fin de T7.
 
-Deux remarques :
+Le premier passage nous a quand même servi. Après chaque ajout, la sélection dans l'arbre était perdue et il fallait recliquer sur « Horaires » : maintenant elle est gardée. En reprenant les fenêtres, nous avons aussi corrigé deux défauts que ces tests ne montraient pas :
 
-- Sur les captures, certaines propositions s'appellent « Oui, », « Non, » et « Salles de travail et ». C'est une erreur de saisie de notre part, pas un défaut de l'application. Nous l'avons vue après l'ouverture, et un questionnaire ouvert ne peut plus être modifié.
-- Après chaque ajout, la sélection dans l'arbre est perdue : pour ajouter deux questions de suite dans « Horaires », il faut recliquer sur la section. On pourrait l'améliorer.
+- si un participant changeait de profil sans envoyer, le suivant voyait ses réponses à l'écran ;
+- quand un enquêteur revenait sur son profil, il ne pouvait pas toujours rouvrir le dernier questionnaire affiché.

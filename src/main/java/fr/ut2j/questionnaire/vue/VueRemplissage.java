@@ -58,9 +58,9 @@ public class VueRemplissage extends JPanel {
     private JList<Questionnaire> liste = new JList<>(modeleListe);
     private JLabel titreSection = new JLabel("Choisissez un questionnaire dans la liste");
     private JPanel zoneQuestions = new JPanel();
-    private JButton boutonPrecedent = new JButton("< Section précédente");
-    private JButton boutonSuivant = new JButton("Section suivante >");
-    private JButton boutonSoumettre = new JButton("Envoyer mes réponses");
+    private JButton boutonPrecedent = new Style.Bouton("< Section précédente", Style.BLEU, false);
+    private JButton boutonSuivant = new Style.Bouton("Section suivante >", Style.BLEU, false);
+    private JButton boutonSoumettre = new Style.Bouton("Envoyer mes réponses", Style.BLEU, true);
 
     private List<Section> pages = new ArrayList<>();
     private int pageCourante = -1;
@@ -70,28 +70,32 @@ public class VueRemplissage extends JPanel {
 
     public VueRemplissage(ControleurRemplissage c) {
         this.controleur = c;
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setLayout(new BorderLayout(20, 14));
+        setBackground(Style.FOND);
+        setBorder(BorderFactory.createEmptyBorder(18, 20, 14, 20));
 
-        JPanel gauche = new JPanel(new BorderLayout(5, 5));
-        gauche.add(new JLabel("Questionnaires ouverts"), BorderLayout.NORTH);
         liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        gauche.add(new JScrollPane(liste), BorderLayout.CENTER);
-        gauche.setPreferredSize(new java.awt.Dimension(220, 0));
+        liste.setCellRenderer(new VueEditionQuestionnaire.RenduQuestionnaire());
+        JPanel gauche = Style.bloc("Questionnaires ouverts", liste);
+        gauche.setPreferredSize(new java.awt.Dimension(290, 0));
         add(gauche, BorderLayout.WEST);
 
-        JPanel centre = new JPanel(new BorderLayout(5, 5));
-        titreSection.setFont(titreSection.getFont().deriveFont(16f));
+        JPanel centre = new JPanel(new BorderLayout(0, 12));
+        centre.setOpaque(false);
+        Style.titre(titreSection);
         centre.add(titreSection, BorderLayout.NORTH);
         zoneQuestions.setLayout(new BoxLayout(zoneQuestions, BoxLayout.Y_AXIS));
         // on met les questions en haut d'un BorderLayout pour qu'elles ne s'étirent pas sur toute la hauteur
+        zoneQuestions.setOpaque(false);
         JPanel haut = new JPanel(new BorderLayout());
+        haut.setBackground(Style.FOND);
         haut.add(zoneQuestions, BorderLayout.NORTH);
-        centre.add(new JScrollPane(haut), BorderLayout.CENTER);
+        centre.add(Style.defilant(haut, Style.FOND), BorderLayout.CENTER);
         add(centre, BorderLayout.CENTER);
 
         JPanel bas = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        bas.add(new JLabel("* = obligatoire   "));
+        bas.setOpaque(false);
+        bas.add(Style.sousTitre("* = obligatoire   "));
         bas.add(boutonPrecedent);
         bas.add(boutonSuivant);
         bas.add(boutonSoumettre);
@@ -135,11 +139,19 @@ public class VueRemplissage extends JPanel {
     }
 
     public void afficherErreur(String message) {
+        // les messages du modèle commencent par une minuscule
+        message = message.substring(0, 1).toUpperCase() + message.substring(1);
         JOptionPane.showMessageDialog(this, message, "Réponse à corriger", JOptionPane.WARNING_MESSAGE);
     }
 
     public void afficherConfirmation() {
         JOptionPane.showMessageDialog(this, "Merci ! Vos réponses ont bien été enregistrées.");
+        vider();
+        controleur.consulterQuestionnairesOuverts();
+    }
+
+    /** Revient à l'écran de départ, pour que le participant suivant ne voie pas les réponses du précédent. */
+    public void vider() {
         pages.clear();
         pageCourante = -1;
         coches.clear();
@@ -150,7 +162,6 @@ public class VueRemplissage extends JPanel {
         titreSection.setText("Choisissez un questionnaire dans la liste");
         liste.clearSelection();
         majBoutons();
-        controleur.consulterQuestionnairesOuverts();
     }
 
     // ===================== les pages =====================
@@ -202,7 +213,7 @@ public class VueRemplissage extends JPanel {
                 } else if (e instanceof QuestionOuverte) {
                     zoneQuestions.add(panneauOuverte((QuestionOuverte) e));
                 }
-                zoneQuestions.add(Box.createVerticalStrut(10));
+                zoneQuestions.add(Box.createVerticalStrut(14));
             }
         }
         zoneQuestions.revalidate();
@@ -212,15 +223,14 @@ public class VueRemplissage extends JPanel {
 
     // un cadre par question, avec l'intitulé en gras au-dessus des réponses possibles
     private JPanel cadre(Question q) {
-        JPanel p = new JPanel();
+        JPanel p = new Style.Carte();
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
         p.setAlignmentX(Component.LEFT_ALIGNMENT);
-        p.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createEtchedBorder(),
-                BorderFactory.createEmptyBorder(5, 8, 8, 8)));
+        p.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
         JLabel intitule = new JLabel(q.getLibelle() + (q.estObligatoire() ? " *" : ""));
-        intitule.setFont(intitule.getFont().deriveFont(java.awt.Font.BOLD));
+        intitule.setFont(intitule.getFont().deriveFont(java.awt.Font.BOLD, 15f));
         p.add(intitule);
-        p.add(Box.createVerticalStrut(4));
+        p.add(Box.createVerticalStrut(8));
         return p;
     }
 
@@ -249,12 +259,14 @@ public class VueRemplissage extends JPanel {
         JTextArea zone = new JTextArea(textes.getOrDefault(q, ""), 3, 40);
         zone.setLineWrap(true);
         zone.setWrapStyleWord(true);
+        zone.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
         zone.getDocument().addDocumentListener(new DocumentListener() {
             @Override public void insertUpdate(DocumentEvent e) { saisir(q, zone.getText()); }
             @Override public void removeUpdate(DocumentEvent e) { saisir(q, zone.getText()); }
             @Override public void changedUpdate(DocumentEvent e) { saisir(q, zone.getText()); }
         });
         JScrollPane sp = new JScrollPane(zone);
+        sp.setBorder(BorderFactory.createLineBorder(Style.BORDURE));
         sp.setAlignmentX(Component.LEFT_ALIGNMENT);
         sp.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 80));
         p.add(sp);

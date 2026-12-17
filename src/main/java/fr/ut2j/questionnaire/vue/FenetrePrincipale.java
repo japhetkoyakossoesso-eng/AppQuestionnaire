@@ -7,6 +7,7 @@ import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -43,10 +44,11 @@ public class FenetrePrincipale extends JFrame {
     private VueEditionQuestionnaire vueEdition;
     private VueRemplissage vueRemplissage;
     private VueResultats vueResultats;
-    private JTabbedPane ongletsEnqueteur = new JTabbedPane();
+    private JTabbedPane ongletsEnqueteur;
 
     public FenetrePrincipale(ControleurEdition ce, ControleurRemplissage cr, ControleurResultats cres) {
         super("AppQuestionnaire");
+        Style.installer();
         this.controleurEdition = ce;
         this.controleurRemplissage = cr;
         this.controleurResultats = cres;
@@ -55,6 +57,8 @@ public class FenetrePrincipale extends JFrame {
         vueRemplissage = new VueRemplissage(cr);
         vueResultats = new VueResultats(cres);
 
+        ongletsEnqueteur = new JTabbedPane();
+        ongletsEnqueteur.setBackground(Style.FOND);
         ongletsEnqueteur.addTab("Mes questionnaires", vueEdition);
         ongletsEnqueteur.addTab("Résultats", vueResultats);
         // en arrivant sur l'onglet Résultats, on recharge la liste (un questionnaire a pu être ouvert entre-temps)
@@ -76,7 +80,8 @@ public class FenetrePrincipale extends JFrame {
         setJMenuBar(barre);
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1000, 650);
+        setSize(1100, 720);
+        setMinimumSize(new java.awt.Dimension(900, 560));
         setLocationRelativeTo(null);
         afficherAccueil();
     }
@@ -101,9 +106,12 @@ public class FenetrePrincipale extends JFrame {
     }
 
     private void afficherAccueil() {
+        setTitle("AppQuestionnaire");
         JPanel accueil = new JPanel(new GridBagLayout());
-        JPanel formulaire = new JPanel(new GridLayout(0, 1, 5, 5));
-        formulaire.setBorder(BorderFactory.createTitledBorder("Bienvenue"));
+        accueil.setBackground(Style.FOND);
+        JPanel formulaire = new Style.Carte();
+        formulaire.setLayout(new GridLayout(0, 1, 5, 8));
+        formulaire.setBorder(BorderFactory.createEmptyBorder(24, 32, 28, 32));
 
         JRadioButton enqueteur = new JRadioButton("Je suis enquêteur (je crée des questionnaires)", true);
         JRadioButton participant = new JRadioButton("Je suis participant (je réponds)");
@@ -111,11 +119,13 @@ public class FenetrePrincipale extends JFrame {
         g.add(enqueteur);
         g.add(participant);
         JTextField nom = new JTextField(20);
-        JButton entrer = new JButton("Entrer");
+        JButton entrer = new Style.Bouton("Entrer", Style.BLEU, true);
 
+        formulaire.add(Style.titre(new JLabel("Bienvenue")));
+        formulaire.add(Style.sousTitre("Choisissez votre profil"));
         formulaire.add(enqueteur);
         formulaire.add(participant);
-        formulaire.add(new JLabel("Votre nom :"));
+        formulaire.add(Style.sousTitre("Votre nom"));
         formulaire.add(nom);
         formulaire.add(entrer);
         accueil.add(formulaire);
@@ -125,21 +135,39 @@ public class FenetrePrincipale extends JFrame {
         afficherVue(accueil);
     }
 
+    // le bandeau en haut : en plein écran, on ne voit plus le titre de la fenêtre
+    private JPanel avecEntete(JComponent vue, String nom, String profil) {
+        JPanel entete = new JPanel(new BorderLayout());
+        entete.setBackground(Style.CARTE);
+        entete.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, Style.BORDURE),
+                BorderFactory.createEmptyBorder(6, 20, 6, 12)));
+        JButton changer = new Style.Bouton("Changer de profil", Style.BLEU, false);
+        changer.addActionListener(e -> afficherAccueil());
+        entete.add(new JLabel("Connecté : " + nom + " (" + profil + ")"), BorderLayout.WEST);
+        entete.add(changer, BorderLayout.EAST);
+
+        JPanel p = new JPanel(new BorderLayout());
+        p.setBackground(Style.FOND);
+        p.add(entete, BorderLayout.NORTH);
+        p.add(vue, BorderLayout.CENTER);
+        return p;
+    }
+
     private void choisirProfil(boolean estEnqueteur, String nom) {
         if (nom.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Tapez votre nom pour continuer");
             return;
         }
         if (estEnqueteur) {
-            JPanel p = new JPanel(new BorderLayout());
-            p.add(ongletsEnqueteur, BorderLayout.CENTER);
             ongletsEnqueteur.setSelectedComponent(vueEdition);
-            afficherVue(p);
+            afficherVue(avecEntete(ongletsEnqueteur, nom, "enquêteur"));
             setTitle("AppQuestionnaire - enquêteur : " + nom);
             controleurEdition.connecter(nom);
         } else {
-            afficherVue(vueRemplissage);
+            afficherVue(avecEntete(vueRemplissage, nom, "participant"));
             setTitle("AppQuestionnaire - participant : " + nom);
+            vueRemplissage.vider();
             controleurRemplissage.connecter(nom);
         }
     }

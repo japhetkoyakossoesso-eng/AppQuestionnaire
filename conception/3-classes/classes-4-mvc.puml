@@ -46,6 +46,7 @@ package vue {
     + afficherSection(s : Section) : void
     + afficherErreur(message : String) : void
     + afficherConfirmation() : void
+    + vider() : void
     - choisir(q : Questionnaire) : void
     - cocher(q : QuestionChoix, p : Proposition) : void
     - saisir(q : QuestionOuverte, texte : String) : void
@@ -102,6 +103,7 @@ package controleur {
   class ControleurResultats {
     + ControleurResultats(depot : DepotQuestionnaires)
     + setVue(v : VueResultats) : void
+    + consulterQuestionnaires() : void
     + consulterResultats(q : Questionnaire) : void
     + voirDetail(q : Question) : void
     + cloturerQuestionnaire(q : Questionnaire) : void
