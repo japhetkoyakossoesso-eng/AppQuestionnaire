@@ -64,6 +64,7 @@ public class VueRemplissage extends JPanel {
 
     private List<Section> pages = new ArrayList<>();
     private int pageCourante = -1;
+    private String description = "";
     // ce que le participant a déjà saisi, pour le réafficher
     private Map<QuestionChoix, Set<Proposition>> coches = new HashMap<>();
     private Map<QuestionOuverte, String> textes = new HashMap<>();
@@ -207,6 +208,11 @@ public class VueRemplissage extends JPanel {
         if (pageCourante >= 0) {
             Section s = pages.get(pageCourante);
             titreSection.setText(s.getLibelle() + "   (page " + (pageCourante + 1) + " sur " + pages.size() + ")");
+            // la description est affichée au début du questionnaire (DSS 2)
+            if (pageCourante == 0 && !description.isEmpty()) {
+                zoneQuestions.add(texteDescription());
+                zoneQuestions.add(Box.createVerticalStrut(14));
+            }
             for (ElementQuestionnaire e : s.getElements()) {
                 if (e instanceof QuestionChoix) {
                     zoneQuestions.add(panneauChoix((QuestionChoix) e));
@@ -219,6 +225,19 @@ public class VueRemplissage extends JPanel {
         zoneQuestions.revalidate();
         zoneQuestions.repaint();
         majBoutons();
+    }
+
+    private JTextArea texteDescription() {
+        JTextArea t = new JTextArea(description);
+        t.setEditable(false);
+        t.setFocusable(false);
+        t.setLineWrap(true);
+        t.setWrapStyleWord(true);
+        t.setOpaque(false);
+        t.setBorder(null);
+        t.setForeground(Style.TEXTE_DISCRET);
+        t.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return t;
     }
 
     // un cadre par question, avec l'intitulé en gras au-dessus des réponses possibles
@@ -283,6 +302,7 @@ public class VueRemplissage extends JPanel {
 
     private void choisir(Questionnaire q) {
         preparerPages(q.getRacine());
+        description = q.getDescription();
         controleur.choisirQuestionnaire(q);
     }
 

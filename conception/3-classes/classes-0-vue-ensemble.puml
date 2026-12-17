@@ -79,6 +79,7 @@ ControleurEdition --> "0..1" Enqueteur
 ControleurEdition --> "0..1" Questionnaire
 ControleurRemplissage --> "0..1" Participant
 ControleurRemplissage --> "0..1" Soumission
+ControleurResultats --> "0..1" Enqueteur
 ControleurResultats --> "0..1" ResultatsQuestionnaire
 DepotQuestionnaires o--> "0..*" Questionnaire
 DepotQuestionnaires o--> "0..*" Soumission

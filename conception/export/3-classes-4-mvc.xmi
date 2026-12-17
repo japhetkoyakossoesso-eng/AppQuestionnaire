@@ -106,6 +106,7 @@
                     <UML:Classifier.feature>
                         <UML:Operation name="ControleurResultats(depot : DepotQuestionnaires)" visibility="public" xmi.id="att91"/>
                         <UML:Operation name="setVue(v : VueResultats) : void" visibility="public" xmi.id="att92"/>
+                        <UML:Operation name="connecter(nom : String) : void" visibility="public" xmi.id="att203"/>
                         <UML:Operation name="consulterQuestionnaires() : void" visibility="public" xmi.id="att202"/>
                         <UML:Operation name="consulterResultats(q : Questionnaire) : void" visibility="public" xmi.id="att93"/>
                         <UML:Operation name="voirDetail(q : Question) : void" visibility="public" xmi.id="att94"/>
@@ -227,6 +228,16 @@
                             <UML:AssociationEnd.participant/>
                         </UML:AssociationEnd>
                         <UML:AssociationEnd association="ass131" type="cl0030" xmi.id="end133">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="connecter()" namespace="model1" xmi.id="ass301">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass301" type="cl0005" xmi.id="end302">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass301" type="cl0013" xmi.id="end303">
                             <UML:AssociationEnd.participant/>
                         </UML:AssociationEnd>
                     </UML:Association.connection>

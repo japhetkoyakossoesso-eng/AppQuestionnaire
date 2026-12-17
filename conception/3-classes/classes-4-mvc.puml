@@ -103,6 +103,7 @@ package controleur {
   class ControleurResultats {
     + ControleurResultats(depot : DepotQuestionnaires)
     + setVue(v : VueResultats) : void
+    + connecter(nom : String) : void
     + consulterQuestionnaires() : void
     + consulterResultats(q : Questionnaire) : void
     + voirDetail(q : Question) : void
@@ -129,6 +130,7 @@ VueRemplissage "vue 1" -- "controleur 1" ControleurRemplissage
 VueResultats "vue 1" -- "controleur 1" ControleurResultats
 FenetrePrincipale ..> ControleurEdition : connecter()
 FenetrePrincipale ..> ControleurRemplissage : connecter()
+FenetrePrincipale ..> ControleurResultats : connecter()
 
 ControleurEdition ..> TypeQuestion
 

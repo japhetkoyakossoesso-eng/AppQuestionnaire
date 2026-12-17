@@ -70,6 +70,23 @@ class ControleurResultatsTest {
         c = new ControleurResultats(depot);
         vue = new FausseVue(c);
         c.setVue(vue);
+        c.connecter("Durand"); // l'auteur de « Satisfaction BU »
+    }
+
+    @Test
+    void chacunNeVoitQueSesQuestionnaires() {
+        assertEquals(List.of(ex.bu), vue.liste);
+
+        c.connecter("Martin");
+        assertTrue(vue.liste.isEmpty());
+        c.voirDetail(ex.q2); // les résultats de Durand ne sont pas restés en mémoire
+        assertNull(vue.detail);
+    }
+
+    @Test
+    void nomVideRefuse() {
+        c.connecter("  ");
+        assertEquals(1, vue.erreurs.size());
     }
 
     @Test

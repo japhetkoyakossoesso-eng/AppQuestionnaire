@@ -117,9 +117,24 @@ public class VueResultats extends JPanel {
         for (Questionnaire q : questionnaires) {
             modeleListe.addElement(q);
         }
-        if (questionnaires.isEmpty()) {
-            resume.setText("Aucun questionnaire n'a encore été ouvert");
+        if (questionnaire != null && questionnaires.contains(questionnaire)) {
+            liste.setSelectedValue(questionnaire, true); // ses résultats sont recalculés au passage
+        } else {
+            vider();
         }
+    }
+
+    // rien de choisi : on ne laisse pas à l'écran les résultats d'un autre enquêteur
+    private void vider() {
+        questionnaire = null;
+        resultats = null;
+        resume.setText(modeleListe.isEmpty() ? "Vous n'avez pas encore ouvert de questionnaire"
+                : "Choisissez un questionnaire dans la liste");
+        reponses.setVisible(false);
+        etat.setText("");
+        modeleQuestions.clear();
+        viderDetail(" ");
+        boutonCloturer.setEnabled(false);
     }
 
     /** Affiche le nombre de réponses et la liste des questions (SD 4). */
@@ -138,7 +153,7 @@ public class VueResultats extends JPanel {
         for (ResultatQuestion r : res.getResultats()) {
             modeleQuestions.addElement(r.getQuestion());
         }
-        viderDetail("Cliquez sur une question pour voir le détail.");
+        viderDetail("Cliquez sur une question");
         boutonCloturer.setEnabled(questionnaire.estOuvert());
         liste.repaint(); // l'état a pu changer après une clôture
         // après une clôture, on réaffiche la question qu'on était en train de regarder

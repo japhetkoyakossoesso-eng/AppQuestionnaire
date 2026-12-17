@@ -6,6 +6,7 @@ import java.util.List;
 import fr.ut2j.questionnaire.modele.questionnaire.Question;
 import fr.ut2j.questionnaire.modele.questionnaire.Questionnaire;
 import fr.ut2j.questionnaire.modele.resultat.ResultatsQuestionnaire;
+import fr.ut2j.questionnaire.modele.utilisateur.Enqueteur;
 import fr.ut2j.questionnaire.stockage.DepotQuestionnaires;
 import fr.ut2j.questionnaire.vue.VueResultats;
 
@@ -18,6 +19,7 @@ public class ControleurResultats {
 
     private DepotQuestionnaires depot;
     private VueResultats vue;
+    private Enqueteur enqueteur;
     private ResultatsQuestionnaire resultats;
 
     public ControleurResultats(DepotQuestionnaires depot) {
@@ -32,16 +34,28 @@ public class ControleurResultats {
         return resultats;
     }
 
+    /** Appelée par la fenêtre quand quelqu'un choisit le profil enquêteur. */
+    public void connecter(String nom) {
+        try {
+            enqueteur = new Enqueteur(nom);
+        } catch (IllegalArgumentException e) {
+            vue.afficherErreur(e.getMessage());
+            return;
+        }
+        resultats = null;
+        consulterQuestionnaires();
+    }
+
     /**
-     * Donne à la vue les questionnaires qui ont des résultats, c'est-à-dire
-     * ceux qui ont déjà été ouverts. Cette opération n'était pas sur le
-     * diagramme de classes : on s'est rendu compte en codant la vue qu'il
-     * fallait bien que quelqu'un lui envoie la liste.
+     * Donne à la vue les questionnaires de l'enquêteur connecté qui ont des
+     * résultats, c'est-à-dire ceux qui ont déjà été ouverts. On ne montre pas
+     * ceux des autres : seul le créateur peut voir les résultats et clôturer.
      */
     public void consulterQuestionnaires() {
         List<Questionnaire> l = new ArrayList<>();
         for (Questionnaire q : depot.getQuestionnaires()) {
-            if (!q.estModifiable()) {
+            boolean estLeSien = enqueteur != null && q.getAuteur().getNom().equals(enqueteur.getNom());
+            if (estLeSien && !q.estModifiable()) {
                 l.add(q);
             }
         }

@@ -1,6 +1,6 @@
 # AppQuestionnaire — Projet COO 2026 (L3 MIASHS info, UT2J)
 
-Équipe : Japhet KOYAKOSSO-ESSO et Ismael KABA N'FALLAH
+Équipe : Japhet KOYAKOSSO-ESSO, Kaba Ismael N'FALLAH, YASSIR MAHAMAT NOUR et AHMAT Mahamat Ali
 
 Application Java (Swing) pour créer des questionnaires, recueillir les réponses
 des participants et consulter les résultats. Patrons imposés : **MVC** et **Composite**.
@@ -18,7 +18,7 @@ AppQuestionnaire/
 │   ├── 4-etats-transitions/     Ex. cycle de vie d'un questionnaire
 │   ├── 5-activites/             Ex. remplir et soumettre un questionnaire
 │   └── export/                  PNG, XMI et PDF à déposer sur Iris
-├── doc/demarche.md              Document de démarche à rendre
+├── doc/demarche.md              Document de démarche (demarche.pdf : version à rendre, avec les diagrammes)
 ├── tests-manuels/               Jeux de tests manuels (scénarios de démo)
 └── src/
     ├── main/java/fr/ut2j/questionnaire/
@@ -45,10 +45,10 @@ AppQuestionnaire/
 ```
 mvn compile        # compilation
 mvn test           # tests JUnit
-mvn exec:java -Dexec.mainClass=fr.ut2j.questionnaire.Main   # (après ajout du plugin exec)
+java -cp target/classes fr.ut2j.questionnaire.Main   # lancer l'application (après mvn compile)
 ```
 
 Sous Eclipse/IntelliJ : *Import > Existing Maven Project*.
 
-> Les classes sont encore des squelettes vides. Le diagramme de classes est fait
-> (conception/3-classes/), on les remplira à l'étape 5 en suivant ce diagramme.
+L'application est terminée : 74 tests JUnit et 12 tests manuels (voir `tests-manuels/README.md`).
+Les données sont gardées en mémoire, elles sont perdues quand on ferme la fenêtre.

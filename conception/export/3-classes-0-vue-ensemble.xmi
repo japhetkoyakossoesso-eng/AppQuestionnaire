@@ -429,6 +429,16 @@
                         </UML:AssociationEnd>
                     </UML:Association.connection>
                 </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass301">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass301" type="cl0011" xmi.id="end302">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass301" name="0..1" type="cl0040" xmi.id="end303">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
             </UML:Namespace.ownedElement>
         </UML:Model>
     </XMI.content>

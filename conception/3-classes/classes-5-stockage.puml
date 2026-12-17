@@ -4,7 +4,7 @@
 skinparam style strictuml
 skinparam monochrome true
 skinparam classAttributeIconSize 0
-skinparam nodesep 60
+skinparam nodesep 110
 skinparam ranksep 80
 hide circle
 hide empty members
@@ -41,6 +41,7 @@ ControleurEdition "0..1" --> "enqueteur 0..1" Enqueteur
 ControleurEdition "0..1" --> "enEdition 0..1" Questionnaire
 ControleurRemplissage "0..1" --> "participant 0..1" Participant
 ControleurRemplissage "0..1" --> "enCours 0..1" Soumission
+ControleurResultats "0..1" --> "enqueteur 0..1" Enqueteur
 ControleurResultats "0..1" --> "resultats 0..1" ResultatsQuestionnaire
 
 DepotQuestionnaires "1" o--> "questionnaires 0..*" Questionnaire

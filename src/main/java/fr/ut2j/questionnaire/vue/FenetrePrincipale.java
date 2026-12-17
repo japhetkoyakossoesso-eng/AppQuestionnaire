@@ -164,6 +164,7 @@ public class FenetrePrincipale extends JFrame {
             afficherVue(avecEntete(ongletsEnqueteur, nom, "enquêteur"));
             setTitle("AppQuestionnaire - enquêteur : " + nom);
             controleurEdition.connecter(nom);
+            controleurResultats.connecter(nom);
         } else {
             afficherVue(avecEntete(vueRemplissage, nom, "participant"));
             setTitle("AppQuestionnaire - participant : " + nom);

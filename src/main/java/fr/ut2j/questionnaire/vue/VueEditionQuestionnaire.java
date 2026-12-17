@@ -56,6 +56,7 @@ public class VueEditionQuestionnaire extends JPanel {
     private JList<Questionnaire> liste = new JList<>(modeleListe);
     private JLabel titre = new JLabel("Choisissez ou créez un questionnaire");
     private JLabel etat = new JLabel();
+    private JLabel description = Style.sousTitre("");
     private JTree arbre = new JTree(new DefaultMutableTreeNode());
 
     private JButton boutonNouveau = new Style.Bouton("Nouveau questionnaire", Style.TEXTE, false);
@@ -88,7 +89,11 @@ public class VueEditionQuestionnaire extends JPanel {
         haut.add(Style.titre(titre));
         haut.add(Box.createHorizontalStrut(12));
         haut.add(etat);
-        centre.add(haut, BorderLayout.NORTH);
+        JPanel entete = new JPanel(new BorderLayout(0, 4));
+        entete.setOpaque(false);
+        entete.add(haut, BorderLayout.NORTH);
+        entete.add(description, BorderLayout.SOUTH);
+        centre.add(entete, BorderLayout.NORTH);
         arbre.setCellRenderer(new RenduElement());
         arbre.setRootVisible(true);
         arbre.setRowHeight(28);
@@ -137,6 +142,7 @@ public class VueEditionQuestionnaire extends JPanel {
         titre.setText(questionnaires.isEmpty() ? "Vous n'avez pas encore de questionnaire, créez-en un"
                 : "Choisissez ou créez un questionnaire");
         etat.setVisible(false);
+        description.setVisible(false);
         arbre.setModel(new DefaultTreeModel(new DefaultMutableTreeNode()));
         activerBoutons(false);
     }
@@ -150,6 +156,8 @@ public class VueEditionQuestionnaire extends JPanel {
         etat.setText("(" + libelleEtat(q) + ")");
         etat.setForeground(Style.couleurEtat(q));
         etat.setVisible(true);
+        description.setText(q.getDescription());
+        description.setVisible(!q.getDescription().isEmpty());
         afficherArbre(q.getRacine());
         activerBoutons(q.estModifiable());
     }

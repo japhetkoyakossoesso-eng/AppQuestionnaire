@@ -103,7 +103,7 @@ Nous avons un trio vue + contrôleur par grande partie de l'application, ce qui 
 
 `TypeQuestion` est une petite énumération du paquetage `controleur` : c'est ce que la vue envoie quand l'enquêteur choisit le type de question dans une liste. Le contrôleur s'en sert pour savoir quelle classe de question créer. Elle n'était pas dans nos squelettes non plus.
 
-Le diagramme 5 montre ce que chaque contrôleur garde en mémoire pendant qu'il travaille : l'enquêteur connecté et le questionnaire `enEdition` pour `ControleurEdition`, le participant et la soumission `enCours` pour `ControleurRemplissage`, les derniers `resultats` calculés pour `ControleurResultats`. Les trois partagent le même `DepotQuestionnaires`, qui garde (agrégation) tous les questionnaires et les soumissions valides. Pour l'instant c'est en mémoire. On a mis une agrégation et pas une composition parce que le dépôt ne fait que ranger des objets créés ailleurs.
+Le diagramme 5 montre ce que chaque contrôleur garde en mémoire pendant qu'il travaille : l'enquêteur connecté et le questionnaire `enEdition` pour `ControleurEdition`, le participant et la soumission `enCours` pour `ControleurRemplissage`, l'enquêteur connecté et les derniers `resultats` calculés pour `ControleurResultats`. Les trois partagent le même `DepotQuestionnaires`, qui garde (agrégation) tous les questionnaires et les soumissions valides. Pour l'instant c'est en mémoire. On a mis une agrégation et pas une composition parce que le dépôt ne fait que ranger des objets créés ailleurs.
 
 ## On a vérifié que c'est cohérent avec les séquences
 
