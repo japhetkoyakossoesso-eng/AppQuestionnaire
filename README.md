@@ -1,6 +1,6 @@
 # AppQuestionnaire — Projet COO 2026 (L3 MIASHS info, UT2J)
 
-Équipe : Japhet KOYAKOSSO-ESSO, Kaba Ismael N'FALLAH, YASSIR MAHAMAT NOUR et AHMAT Mahamat Ali
+Groupe 9 : Japhet KOYAKOSSO-ESSO, Kaba Ismael N'FALLAH, YASSIR MAHAMAT NOUR et AHMAT Mahamat Ali
 
 Application Java (Swing) pour créer des questionnaires, recueillir les réponses
 des participants et consulter les résultats. Patrons imposés : **MVC** et **Composite**.
@@ -39,6 +39,22 @@ AppQuestionnaire/
 - `ElementQuestionnaire` : composant abstrait
 - `Section` : composite (contient sections et questions, ordonnées)
 - `Question` : feuille, spécialisée en `QuestionChoixUnique`, `QuestionChoixMultiple`, `QuestionOuverte`
+
+## Lien entre le code et les diagrammes
+
+| Diagramme | Où le retrouver dans le code |
+|---|---|
+| Cas d'utilisation | Les commentaires des contrôleurs citent le cas traité (UC1, UC7...) |
+| SD 1 ajouter une question | `ControleurEdition.ajouterQuestion()` |
+| SD 2 ouvrir | `ControleurEdition.ouvrirQuestionnaire()`, `Section.compterQuestions()` |
+| SD 3 soumettre | `ControleurRemplissage.soumettre()`, `Soumission.valider()` |
+| SD 4 résultats | `ControleurResultats.consulterResultats()`, `ResultatsQuestionnaire` |
+| Classes | Une classe Java par classe du diagramme, dans le paquetage du même nom |
+| États du questionnaire | `EtatQuestionnaire`, `Questionnaire.ouvrir()` et `cloturer()` |
+| Activité « vérifier une soumission » | `Soumission.valider()` et les méthodes `verifier()` des questions |
+
+Quelques petites opérations (accesseurs, `toString()`) et la classe `Style`, qui ne sert
+qu'à l'apparence des fenêtres, ne sont pas sur les diagrammes pour qu'ils restent lisibles.
 
 ## Compiler et lancer
 

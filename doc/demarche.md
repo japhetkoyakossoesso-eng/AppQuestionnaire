@@ -1,6 +1,6 @@
 # Démarche de conception : AppQuestionnaire
 
-Équipe : Japhet KOYAKOSSO-ESSO, Kaba Ismael N'FALLAH, YASSIR MAHAMAT NOUR et AHMAT Mahamat Ali (nous étions en binôme jusqu'à l'étape 4, le groupe est passé à quatre pour le code et les tests)
+Groupe 9 : Japhet KOYAKOSSO-ESSO, Kaba Ismael N'FALLAH, YASSIR MAHAMAT NOUR et AHMAT Mahamat Ali (nous étions en binôme jusqu'à l'étape 4, le groupe est passé à quatre pour le code et les tests)
 
 ## Introduction
 
